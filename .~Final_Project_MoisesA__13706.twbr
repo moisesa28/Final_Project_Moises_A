@@ -1,0 +1,3051 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20253.25.1210.1815                               -->
+<workbook original-version='18.1' source-build='2025.3.1 (20253.25.1210.1815)' source-platform='mac' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <AccessibleZoneTabOrder />
+    <AnimationOnByDefault />
+    <AutoCreateAndUpdateDSDPhoneLayouts />
+    <IntuitiveSorting />
+    <IntuitiveSorting_SP2 />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelExtractV2 />
+    <ObjectModelTableType />
+    <SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <SortTagCleanup />
+    <_.fcp.VConnDownstreamExtractsWithWarnings.true...VConnDownstreamExtractsWithWarnings />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <datasources>
+    <datasource caption='strategy_games_kpi.csv+ (Multiple Connections)' inline='true' name='federated.11hi6lp0oufima1bu70e717da9l8' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='strategy_games_kpi' name='textscan.1ev7h2u0tj3vav1cxy9nr147gzkq'>
+            <connection class='textscan' directory='/Users/moisesalcahe/Documents/DEvINs/Final_Project_Moises_A' filename='strategy_games_kpi.csv' password='' server='' />
+          </named-connection>
+          <named-connection caption='genre_summary' name='textscan.1b14vng0u0uyg91guq02i0xhvl9r'>
+            <connection class='textscan' directory='/Users/moisesalcahe/Documents/DEvINs/Final_Project_Moises_A' filename='strategy_games_kpi.csv' password='' server='' />
+          </named-connection>
+          <named-connection caption='developer_leaderboard' name='textscan.1nshrh40a7kcvz152v0nv1q3nci7'>
+            <connection class='textscan' directory='/Users/moisesalcahe/Documents/DEvINs/Final_Project_Moises_A' filename='genre_summary.csv' password='' server='' />
+          </named-connection>
+          <named-connection caption='performance_summary' name='textscan.18s64s40fz54d1130gaeb1vlk619'>
+            <connection class='textscan' directory='/Users/moisesalcahe/Documents/DEvINs/Final_Project_Moises_A' filename='developer_leaderboard.csv' password='' server='' />
+          </named-connection>
+          <named-connection caption='exec_kpis' name='textscan.0xznbhy1i5x2c319ncw5s1tf22ml'>
+            <connection class='textscan' directory='/Users/moisesalcahe/Documents/DEvINs/Final_Project_Moises_A' filename='performance_summary.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation type='collection'>
+          <relation connection='textscan.1ev7h2u0tj3vav1cxy9nr147gzkq' name='strategy_games_kpi.csv' table='[strategy_games_kpi#csv]' type='table'>
+            <columns character-set='UTF-8' header='yes' locale='en' separator=','>
+              <column datatype='integer' name='id' ordinal='0' />
+              <column datatype='string' name='name' ordinal='1' />
+              <column datatype='string' name='developer' ordinal='2' />
+              <column datatype='string' name='primary_genre' ordinal='3' />
+              <column datatype='date' name='original_release_date' ordinal='4' />
+              <column datatype='real' name='avg_user_rating' ordinal='5' />
+              <column datatype='integer' name='user_rating_count' ordinal='6' />
+              <column datatype='real' name='price' ordinal='7' />
+              <column datatype='integer' name='is_free' ordinal='8' />
+              <column datatype='integer' name='has_iap' ordinal='9' />
+              <column datatype='integer' name='language_count' ordinal='10' />
+              <column datatype='real' name='ratings_per_month' ordinal='11' />
+              <column datatype='real' name='success_index' ordinal='12' />
+              <column datatype='string' name='success_tier' ordinal='13' />
+            </columns>
+          </relation>
+          <relation connection='textscan.1b14vng0u0uyg91guq02i0xhvl9r' name='developer_leaderboard.csv' table='[developer_leaderboard#csv]' type='table'>
+            <columns character-set='UTF-8' header='yes' locale='en' separator=','>
+              <column datatype='string' name='developer' ordinal='0' />
+              <column datatype='integer' name='games_published' ordinal='1' />
+              <column datatype='real' name='avg_success_index' ordinal='2' />
+              <column datatype='integer' name='total_ratings' ordinal='3' />
+              <column datatype='real' name='avg_rating' ordinal='4' />
+            </columns>
+          </relation>
+          <relation connection='textscan.1b14vng0u0uyg91guq02i0xhvl9r' name='exec_kpis.csv' table='[exec_kpis#csv]' type='table'>
+            <columns character-set='UTF-8' header='yes' locale='en' separator=','>
+              <column datatype='integer' name='total_games' ordinal='0' />
+              <column datatype='real' name='avg_success_index' ordinal='1' />
+              <column datatype='real' name='avg_user_rating' ordinal='2' />
+              <column datatype='integer' name='avg_rating_count' ordinal='3' />
+              <column datatype='real' name='avg_ratings_per_month' ordinal='4' />
+              <column datatype='real' name='pct_free' ordinal='5' />
+              <column datatype='real' name='pct_with_iap' ordinal='6' />
+              <column datatype='real' name='avg_languages' ordinal='7' />
+            </columns>
+          </relation>
+          <relation connection='textscan.1b14vng0u0uyg91guq02i0xhvl9r' name='genre_summary.csv' table='[genre_summary#csv]' type='table'>
+            <columns character-set='UTF-8' header='yes' locale='en' separator=','>
+              <column datatype='string' name='primary_genre' ordinal='0' />
+              <column datatype='integer' name='games' ordinal='1' />
+              <column datatype='real' name='avg_success_index' ordinal='2' />
+              <column datatype='integer' name='total_ratings' ordinal='3' />
+              <column datatype='real' name='avg_rating' ordinal='4' />
+            </columns>
+          </relation>
+          <relation connection='textscan.1b14vng0u0uyg91guq02i0xhvl9r' name='performance_summary.csv' table='[performance_summary#csv]' type='table'>
+            <columns character-set='UTF-8' header='yes' locale='en' separator=','>
+              <column datatype='string' name='success_tier' ordinal='0' />
+              <column datatype='integer' name='games' ordinal='1' />
+              <column datatype='real' name='avg_success_index' ordinal='2' />
+              <column datatype='integer' name='avg_rating_count' ordinal='3' />
+              <column datatype='real' name='avg_velocity' ordinal='4' />
+              <column datatype='real' name='avg_languages' ordinal='5' />
+              <column datatype='real' name='pct_with_iap' ordinal='6' />
+              <column datatype='real' name='pct_free' ordinal='7' />
+            </columns>
+          </relation>
+        </relation>
+        <cols>
+          <map key='[avg_languages (performance_summary.csv)]' value='[performance_summary.csv].[avg_languages]' />
+          <map key='[avg_languages]' value='[exec_kpis.csv].[avg_languages]' />
+          <map key='[avg_rating (genre_summary.csv)]' value='[genre_summary.csv].[avg_rating]' />
+          <map key='[avg_rating]' value='[developer_leaderboard.csv].[avg_rating]' />
+          <map key='[avg_rating_count (performance_summary.csv)]' value='[performance_summary.csv].[avg_rating_count]' />
+          <map key='[avg_rating_count]' value='[exec_kpis.csv].[avg_rating_count]' />
+          <map key='[avg_ratings_per_month]' value='[exec_kpis.csv].[avg_ratings_per_month]' />
+          <map key='[avg_success_index (developer_leaderboard.csv)]' value='[developer_leaderboard.csv].[avg_success_index]' />
+          <map key='[avg_success_index (genre_summary.csv)]' value='[genre_summary.csv].[avg_success_index]' />
+          <map key='[avg_success_index (performance_summary.csv)]' value='[performance_summary.csv].[avg_success_index]' />
+          <map key='[avg_success_index]' value='[exec_kpis.csv].[avg_success_index]' />
+          <map key='[avg_user_rating (exec_kpis.csv)]' value='[exec_kpis.csv].[avg_user_rating]' />
+          <map key='[avg_user_rating]' value='[strategy_games_kpi.csv].[avg_user_rating]' />
+          <map key='[avg_velocity]' value='[performance_summary.csv].[avg_velocity]' />
+          <map key='[developer (developer_leaderboard.csv)]' value='[developer_leaderboard.csv].[developer]' />
+          <map key='[developer]' value='[strategy_games_kpi.csv].[developer]' />
+          <map key='[games (genre_summary.csv)]' value='[genre_summary.csv].[games]' />
+          <map key='[games]' value='[performance_summary.csv].[games]' />
+          <map key='[games_published]' value='[developer_leaderboard.csv].[games_published]' />
+          <map key='[has_iap]' value='[strategy_games_kpi.csv].[has_iap]' />
+          <map key='[id]' value='[strategy_games_kpi.csv].[id]' />
+          <map key='[is_free]' value='[strategy_games_kpi.csv].[is_free]' />
+          <map key='[language_count]' value='[strategy_games_kpi.csv].[language_count]' />
+          <map key='[name]' value='[strategy_games_kpi.csv].[name]' />
+          <map key='[original_release_date]' value='[strategy_games_kpi.csv].[original_release_date]' />
+          <map key='[pct_free (performance_summary.csv)]' value='[performance_summary.csv].[pct_free]' />
+          <map key='[pct_free]' value='[exec_kpis.csv].[pct_free]' />
+          <map key='[pct_with_iap (performance_summary.csv)]' value='[performance_summary.csv].[pct_with_iap]' />
+          <map key='[pct_with_iap]' value='[exec_kpis.csv].[pct_with_iap]' />
+          <map key='[price]' value='[strategy_games_kpi.csv].[price]' />
+          <map key='[primary_genre (genre_summary.csv)]' value='[genre_summary.csv].[primary_genre]' />
+          <map key='[primary_genre]' value='[strategy_games_kpi.csv].[primary_genre]' />
+          <map key='[ratings_per_month]' value='[strategy_games_kpi.csv].[ratings_per_month]' />
+          <map key='[success_index]' value='[strategy_games_kpi.csv].[success_index]' />
+          <map key='[success_tier (performance_summary.csv)]' value='[performance_summary.csv].[success_tier]' />
+          <map key='[success_tier]' value='[strategy_games_kpi.csv].[success_tier]' />
+          <map key='[total_games]' value='[exec_kpis.csv].[total_games]' />
+          <map key='[total_ratings (genre_summary.csv)]' value='[genre_summary.csv].[total_ratings]' />
+          <map key='[total_ratings]' value='[developer_leaderboard.csv].[total_ratings]' />
+          <map key='[user_rating_count]' value='[strategy_games_kpi.csv].[user_rating_count]' />
+        </cols>
+        <metadata-records>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[strategy_games_kpi.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;en_GB&quot;</attribute>
+              <attribute datatype='string' name='currency'>&quot;¤&quot;</attribute>
+              <attribute datatype='string' name='field-delimiter'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;en&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[developer_leaderboard.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;en_GB&quot;</attribute>
+              <attribute datatype='string' name='currency'>&quot;¤&quot;</attribute>
+              <attribute datatype='string' name='field-delimiter'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;en&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[exec_kpis.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;en_GB&quot;</attribute>
+              <attribute datatype='string' name='currency'>&quot;¤&quot;</attribute>
+              <attribute datatype='string' name='field-delimiter'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;en&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[genre_summary.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;en_GB&quot;</attribute>
+              <attribute datatype='string' name='currency'>&quot;¤&quot;</attribute>
+              <attribute datatype='string' name='field-delimiter'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;en&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[performance_summary.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;en_GB&quot;</attribute>
+              <attribute datatype='string' name='currency'>&quot;¤&quot;</attribute>
+              <attribute datatype='string' name='field-delimiter'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;en&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>id</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[id]</local-name>
+            <parent-name>[strategy_games_kpi.csv]</parent-name>
+            <remote-alias>id</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>name</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[name]</local-name>
+            <parent-name>[strategy_games_kpi.csv]</parent-name>
+            <remote-alias>name</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>developer</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[developer]</local-name>
+            <parent-name>[strategy_games_kpi.csv]</parent-name>
+            <remote-alias>developer</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>primary_genre</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[primary_genre]</local-name>
+            <parent-name>[strategy_games_kpi.csv]</parent-name>
+            <remote-alias>primary_genre</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>original_release_date</remote-name>
+            <remote-type>133</remote-type>
+            <local-name>[original_release_date]</local-name>
+            <parent-name>[strategy_games_kpi.csv]</parent-name>
+            <remote-alias>original_release_date</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>avg_user_rating</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[avg_user_rating]</local-name>
+            <parent-name>[strategy_games_kpi.csv]</parent-name>
+            <remote-alias>avg_user_rating</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>user_rating_count</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[user_rating_count]</local-name>
+            <parent-name>[strategy_games_kpi.csv]</parent-name>
+            <remote-alias>user_rating_count</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>price</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[price]</local-name>
+            <parent-name>[strategy_games_kpi.csv]</parent-name>
+            <remote-alias>price</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>is_free</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[is_free]</local-name>
+            <parent-name>[strategy_games_kpi.csv]</parent-name>
+            <remote-alias>is_free</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>has_iap</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[has_iap]</local-name>
+            <parent-name>[strategy_games_kpi.csv]</parent-name>
+            <remote-alias>has_iap</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>language_count</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[language_count]</local-name>
+            <parent-name>[strategy_games_kpi.csv]</parent-name>
+            <remote-alias>language_count</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ratings_per_month</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[ratings_per_month]</local-name>
+            <parent-name>[strategy_games_kpi.csv]</parent-name>
+            <remote-alias>ratings_per_month</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>success_index</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[success_index]</local-name>
+            <parent-name>[strategy_games_kpi.csv]</parent-name>
+            <remote-alias>success_index</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>success_tier</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[success_tier]</local-name>
+            <parent-name>[strategy_games_kpi.csv]</parent-name>
+            <remote-alias>success_tier</remote-alias>
+            <ordinal>13</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>developer</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[developer (developer_leaderboard.csv)]</local-name>
+            <parent-name>[developer_leaderboard.csv]</parent-name>
+            <remote-alias>developer</remote-alias>
+            <ordinal>14</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[developer_leaderboard.csv_4D1B59AFBAAC4F8594B201BA012FA711]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>games_published</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[games_published]</local-name>
+            <parent-name>[developer_leaderboard.csv]</parent-name>
+            <remote-alias>games_published</remote-alias>
+            <ordinal>15</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[developer_leaderboard.csv_4D1B59AFBAAC4F8594B201BA012FA711]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>avg_success_index</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[avg_success_index (developer_leaderboard.csv)]</local-name>
+            <parent-name>[developer_leaderboard.csv]</parent-name>
+            <remote-alias>avg_success_index</remote-alias>
+            <ordinal>16</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[developer_leaderboard.csv_4D1B59AFBAAC4F8594B201BA012FA711]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>total_ratings</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[total_ratings]</local-name>
+            <parent-name>[developer_leaderboard.csv]</parent-name>
+            <remote-alias>total_ratings</remote-alias>
+            <ordinal>17</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[developer_leaderboard.csv_4D1B59AFBAAC4F8594B201BA012FA711]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>avg_rating</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[avg_rating]</local-name>
+            <parent-name>[developer_leaderboard.csv]</parent-name>
+            <remote-alias>avg_rating</remote-alias>
+            <ordinal>18</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[developer_leaderboard.csv_4D1B59AFBAAC4F8594B201BA012FA711]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>total_games</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[total_games]</local-name>
+            <parent-name>[exec_kpis.csv]</parent-name>
+            <remote-alias>total_games</remote-alias>
+            <ordinal>19</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[exec_kpis.csv_C86395D47CAB48588BB6214B45F51521]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>avg_success_index</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[avg_success_index]</local-name>
+            <parent-name>[exec_kpis.csv]</parent-name>
+            <remote-alias>avg_success_index</remote-alias>
+            <ordinal>20</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[exec_kpis.csv_C86395D47CAB48588BB6214B45F51521]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>avg_user_rating</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[avg_user_rating (exec_kpis.csv)]</local-name>
+            <parent-name>[exec_kpis.csv]</parent-name>
+            <remote-alias>avg_user_rating</remote-alias>
+            <ordinal>21</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[exec_kpis.csv_C86395D47CAB48588BB6214B45F51521]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>avg_rating_count</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[avg_rating_count]</local-name>
+            <parent-name>[exec_kpis.csv]</parent-name>
+            <remote-alias>avg_rating_count</remote-alias>
+            <ordinal>22</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[exec_kpis.csv_C86395D47CAB48588BB6214B45F51521]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>avg_ratings_per_month</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[avg_ratings_per_month]</local-name>
+            <parent-name>[exec_kpis.csv]</parent-name>
+            <remote-alias>avg_ratings_per_month</remote-alias>
+            <ordinal>23</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[exec_kpis.csv_C86395D47CAB48588BB6214B45F51521]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>pct_free</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[pct_free]</local-name>
+            <parent-name>[exec_kpis.csv]</parent-name>
+            <remote-alias>pct_free</remote-alias>
+            <ordinal>24</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[exec_kpis.csv_C86395D47CAB48588BB6214B45F51521]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>pct_with_iap</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[pct_with_iap]</local-name>
+            <parent-name>[exec_kpis.csv]</parent-name>
+            <remote-alias>pct_with_iap</remote-alias>
+            <ordinal>25</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[exec_kpis.csv_C86395D47CAB48588BB6214B45F51521]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>avg_languages</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[avg_languages]</local-name>
+            <parent-name>[exec_kpis.csv]</parent-name>
+            <remote-alias>avg_languages</remote-alias>
+            <ordinal>26</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[exec_kpis.csv_C86395D47CAB48588BB6214B45F51521]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>primary_genre</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[primary_genre (genre_summary.csv)]</local-name>
+            <parent-name>[genre_summary.csv]</parent-name>
+            <remote-alias>primary_genre</remote-alias>
+            <ordinal>27</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[genre_summary.csv_BD1A2BD310CC48DBAD1B865FAE44BC17]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>games</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[games (genre_summary.csv)]</local-name>
+            <parent-name>[genre_summary.csv]</parent-name>
+            <remote-alias>games</remote-alias>
+            <ordinal>28</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[genre_summary.csv_BD1A2BD310CC48DBAD1B865FAE44BC17]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>avg_success_index</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[avg_success_index (genre_summary.csv)]</local-name>
+            <parent-name>[genre_summary.csv]</parent-name>
+            <remote-alias>avg_success_index</remote-alias>
+            <ordinal>29</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[genre_summary.csv_BD1A2BD310CC48DBAD1B865FAE44BC17]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>total_ratings</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[total_ratings (genre_summary.csv)]</local-name>
+            <parent-name>[genre_summary.csv]</parent-name>
+            <remote-alias>total_ratings</remote-alias>
+            <ordinal>30</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[genre_summary.csv_BD1A2BD310CC48DBAD1B865FAE44BC17]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>avg_rating</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[avg_rating (genre_summary.csv)]</local-name>
+            <parent-name>[genre_summary.csv]</parent-name>
+            <remote-alias>avg_rating</remote-alias>
+            <ordinal>31</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[genre_summary.csv_BD1A2BD310CC48DBAD1B865FAE44BC17]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>success_tier</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[success_tier (performance_summary.csv)]</local-name>
+            <parent-name>[performance_summary.csv]</parent-name>
+            <remote-alias>success_tier</remote-alias>
+            <ordinal>32</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RGB' />
+            <object-id>[performance_summary.csv_046A79AAB4924554AAD749E08B13F418]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>games</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[games]</local-name>
+            <parent-name>[performance_summary.csv]</parent-name>
+            <remote-alias>games</remote-alias>
+            <ordinal>33</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[performance_summary.csv_046A79AAB4924554AAD749E08B13F418]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>avg_success_index</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[avg_success_index (performance_summary.csv)]</local-name>
+            <parent-name>[performance_summary.csv]</parent-name>
+            <remote-alias>avg_success_index</remote-alias>
+            <ordinal>34</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[performance_summary.csv_046A79AAB4924554AAD749E08B13F418]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>avg_rating_count</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[avg_rating_count (performance_summary.csv)]</local-name>
+            <parent-name>[performance_summary.csv]</parent-name>
+            <remote-alias>avg_rating_count</remote-alias>
+            <ordinal>35</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[performance_summary.csv_046A79AAB4924554AAD749E08B13F418]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>avg_velocity</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[avg_velocity]</local-name>
+            <parent-name>[performance_summary.csv]</parent-name>
+            <remote-alias>avg_velocity</remote-alias>
+            <ordinal>36</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[performance_summary.csv_046A79AAB4924554AAD749E08B13F418]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>avg_languages</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[avg_languages (performance_summary.csv)]</local-name>
+            <parent-name>[performance_summary.csv]</parent-name>
+            <remote-alias>avg_languages</remote-alias>
+            <ordinal>37</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[performance_summary.csv_046A79AAB4924554AAD749E08B13F418]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>pct_with_iap</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[pct_with_iap (performance_summary.csv)]</local-name>
+            <parent-name>[performance_summary.csv]</parent-name>
+            <remote-alias>pct_with_iap</remote-alias>
+            <ordinal>38</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[performance_summary.csv_046A79AAB4924554AAD749E08B13F418]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>pct_free</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[pct_free (performance_summary.csv)]</local-name>
+            <parent-name>[performance_summary.csv]</parent-name>
+            <remote-alias>pct_free</remote-alias>
+            <ordinal>39</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[performance_summary.csv_046A79AAB4924554AAD749E08B13F418]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='Language Buckets' datatype='string' name='[Calculation_0757457872232448]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='IF [language_count] &gt; 10 THEN &quot;10+&quot;&#10;ELSEIF [language_count] &gt; 5 THEN &quot;6–10&quot;&#10;ELSEIF [language_count] &gt; 1 THEN &quot;2–5&quot;&#10;ELSE &quot;1&quot;&#10;END' />
+      </column>
+      <column caption='Prev' datatype='real' name='[Calculation_0941901561843713]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='LOOKUP(AVG([success_index]), -1)'>
+          <table-calc ordering-type='Rows' />
+        </calculation>
+      </column>
+      <column caption='MoM Diff' datatype='real' name='[Calculation_0941901561942018]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='AVG([success_index]) - [Calculation_0941901561843713]'>
+          <table-calc ordering-type='Rows' />
+        </calculation>
+      </column>
+      <column caption='MoM %' datatype='real' name='[Calculation_0941901561999363]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='IF [Calculation_0941901561843713] != 0 THEN [Calculation_0941901561942018]/[Calculation_0941901561843713] END'>
+          <table-calc ordering-type='Rows' />
+        </calculation>
+      </column>
+      <column caption='MoM Arrow' datatype='string' name='[Calculation_0941901562093572]' role='measure' type='nominal'>
+        <calculation class='tableau' formula='IF [Calculation_0941901561942018] &gt; 0 THEN &quot;▲&quot; ELSEIF [Calculation_0941901561942018] &lt; 0 THEN &quot;▼&quot; ELSE &quot;●&quot; END'>
+          <table-calc ordering-type='Rows' />
+        </calculation>
+      </column>
+      <column caption='Avg12' datatype='real' name='[Calculation_0941901562171397]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='WINDOW_AVG(AVG([success_index]), -11, 0)'>
+          <table-calc ordering-type='Rows' />
+        </calculation>
+      </column>
+      <column caption='Vs12' datatype='real' name='[Calculation_0941901562236934]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='AVG([success_index]) - [Calculation_0941901562171397]'>
+          <table-calc ordering-type='Rows' />
+        </calculation>
+      </column>
+      <column caption='developer_leaderboard.csv' datatype='table' name='[__tableau_internal_object_id__].[developer_leaderboard.csv_4D1B59AFBAAC4F8594B201BA012FA711]' role='measure' type='quantitative' />
+      <column caption='exec_kpis.csv' datatype='table' name='[__tableau_internal_object_id__].[exec_kpis.csv_C86395D47CAB48588BB6214B45F51521]' role='measure' type='quantitative' />
+      <column caption='genre_summary.csv' datatype='table' name='[__tableau_internal_object_id__].[genre_summary.csv_BD1A2BD310CC48DBAD1B865FAE44BC17]' role='measure' type='quantitative' />
+      <column caption='performance_summary.csv' datatype='table' name='[__tableau_internal_object_id__].[performance_summary.csv_046A79AAB4924554AAD749E08B13F418]' role='measure' type='quantitative' />
+      <column caption='strategy_games_kpi.csv' datatype='table' name='[__tableau_internal_object_id__].[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24]' role='measure' type='quantitative' />
+      <column caption='Avg Languages (Performance Summary.Csv)' datatype='real' name='[avg_languages (performance_summary.csv)]' role='measure' type='quantitative' />
+      <column caption='Avg Languages' datatype='real' name='[avg_languages]' role='measure' type='quantitative' />
+      <column caption='Avg Rating (Genre Summary.Csv)' datatype='real' name='[avg_rating (genre_summary.csv)]' role='measure' type='quantitative' />
+      <column caption='Avg Rating' datatype='real' name='[avg_rating]' role='measure' type='quantitative' />
+      <column caption='Avg Rating Count (Performance Summary.Csv)' datatype='integer' name='[avg_rating_count (performance_summary.csv)]' role='measure' type='quantitative' />
+      <column caption='Avg Rating Count' datatype='integer' name='[avg_rating_count]' role='measure' type='quantitative' />
+      <column caption='Avg Ratings Per Month' datatype='real' name='[avg_ratings_per_month]' role='dimension' type='quantitative' />
+      <column caption='Avg Success Index (Developer Leaderboard.Csv)' datatype='real' name='[avg_success_index (developer_leaderboard.csv)]' role='measure' type='quantitative' />
+      <column caption='Avg Success Index (Genre Summary.Csv)' datatype='real' name='[avg_success_index (genre_summary.csv)]' role='measure' type='quantitative' />
+      <column caption='Avg Success Index (Performance Summary.Csv)' datatype='real' name='[avg_success_index (performance_summary.csv)]' role='measure' type='quantitative' />
+      <column caption='Avg Success Index' datatype='real' name='[avg_success_index]' role='measure' type='quantitative' />
+      <column caption='Avg User Rating (Exec Kpis.Csv)' datatype='real' name='[avg_user_rating (exec_kpis.csv)]' role='measure' type='quantitative' />
+      <column caption='Avg User Rating' datatype='real' name='[avg_user_rating]' role='measure' type='quantitative' />
+      <column caption='Avg Velocity' datatype='real' name='[avg_velocity]' role='measure' type='quantitative' />
+      <column caption='Developer (Developer Leaderboard.Csv)' datatype='string' name='[developer (developer_leaderboard.csv)]' role='dimension' type='nominal' />
+      <column caption='Developer' datatype='string' name='[developer]' role='dimension' type='nominal' />
+      <column caption='Games (Genre Summary.Csv)' datatype='integer' name='[games (genre_summary.csv)]' role='measure' type='quantitative' />
+      <column caption='Games' datatype='integer' name='[games]' role='measure' type='quantitative' />
+      <column caption='Games Published' datatype='integer' name='[games_published]' role='measure' type='quantitative' />
+      <column caption='Has Iap' datatype='integer' name='[has_iap]' role='measure' type='quantitative' />
+      <column caption='Id' datatype='integer' name='[id]' role='dimension' type='ordinal' />
+      <column caption='Is Free' datatype='integer' name='[is_free]' role='measure' type='quantitative' />
+      <column caption='Language Count' datatype='integer' name='[language_count]' role='measure' type='quantitative' />
+      <column caption='Name' datatype='string' name='[name]' role='dimension' type='nominal' />
+      <column caption='Original Release Date' datatype='date' name='[original_release_date]' role='dimension' type='ordinal' />
+      <column caption='Pct Free (Performance Summary.Csv)' datatype='real' name='[pct_free (performance_summary.csv)]' role='measure' type='quantitative' />
+      <column caption='Pct Free' datatype='real' name='[pct_free]' role='measure' type='quantitative' />
+      <column caption='Pct With Iap (Performance Summary.Csv)' datatype='real' name='[pct_with_iap (performance_summary.csv)]' role='measure' type='quantitative' />
+      <column caption='Pct With Iap' datatype='real' name='[pct_with_iap]' role='measure' type='quantitative' />
+      <column caption='Price' datatype='real' name='[price]' role='measure' type='quantitative' />
+      <column caption='Primary Genre (Genre Summary.Csv)' datatype='string' name='[primary_genre (genre_summary.csv)]' role='dimension' type='nominal' />
+      <column caption='Primary Genre' datatype='string' name='[primary_genre]' role='dimension' type='nominal' />
+      <column caption='Ratings Per Month' datatype='real' name='[ratings_per_month]' role='dimension' type='quantitative' />
+      <column caption='Success Index' datatype='real' name='[success_index]' role='measure' type='quantitative' />
+      <column caption='Success Tier (Performance Summary.Csv)' datatype='string' name='[success_tier (performance_summary.csv)]' role='dimension' type='nominal' />
+      <column caption='Success Tier' datatype='string' name='[success_tier]' role='dimension' type='nominal' />
+      <column caption='Total Games' datatype='integer' name='[total_games]' role='measure' type='quantitative' />
+      <column caption='Total Ratings (Genre Summary.Csv)' datatype='integer' name='[total_ratings (genre_summary.csv)]' role='measure' type='quantitative' />
+      <column caption='Total Ratings' datatype='integer' name='[total_ratings]' role='measure' type='quantitative' />
+      <column caption='User Rating Count' datatype='integer' name='[user_rating_count]' role='measure' type='quantitative' />
+      <column-instance column='[__tableau_internal_object_id__].[developer_leaderboard.csv_4D1B59AFBAAC4F8594B201BA012FA711]' derivation='Count' name='[__tableau_internal_object_id__].[cnt:developer_leaderboard.csv_4D1B59AFBAAC4F8594B201BA012FA711:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[id]' derivation='CountD' name='[ctd:id:qk]' pivot='key' type='quantitative' />
+      <column-instance column='[ratings_per_month]' derivation='None' name='[none:ratings_per_month:ok]' pivot='key' type='ordinal' />
+      <column-instance column='[success_tier]' derivation='None' name='[none:success_tier:nk]' pivot='key' type='nominal' />
+      <column-instance column='[games]' derivation='Sum' name='[pcto:sum:games:qk]' pivot='key' type='quantitative'>
+        <table-calc ordering-type='Rows' type='PctTotal' />
+      </column-instance>
+      <column-instance column='[avg_success_index (performance_summary.csv)]' derivation='Sum' name='[sum:avg_success_index (performance_summary.csv):qk]' pivot='key' type='quantitative' />
+      <column-instance column='[games]' derivation='Sum' name='[sum:games:qk]' pivot='key' type='quantitative' />
+      <group caption='Action (Developer)' hidden='true' name='[Action (Developer)]' name-style='unqualified' user:auto-column='sheet_link'>
+        <groupfilter function='crossjoin'>
+          <groupfilter function='level-members' level='[developer]' />
+        </groupfilter>
+      </group>
+      <group caption='Action (Language Buckets)' hidden='true' name='[Action (Language Buckets)]' name-style='unqualified' user:auto-column='sheet_link'>
+        <groupfilter function='crossjoin'>
+          <groupfilter function='level-members' level='[Calculation_0757457872232448]' />
+        </groupfilter>
+      </group>
+      <group caption='Action (Ratings Per Month)' hidden='true' name='[Action (Ratings Per Month)]' name-style='unqualified' user:auto-column='sheet_link'>
+        <groupfilter function='crossjoin'>
+          <groupfilter function='level-members' level='[none:ratings_per_month:ok]' />
+        </groupfilter>
+      </group>
+      <group caption='Action (Success Tier (Performance Summary.Csv),Success Tier)' hidden='true' name='[Action (Success Tier (Performance Summary.Csv),Success Tier)]' name-style='unqualified' user:auto-column='sheet_link'>
+        <groupfilter function='crossjoin'>
+          <groupfilter function='level-members' level='[success_tier (performance_summary.csv)]' />
+          <groupfilter function='level-members' level='[success_tier]' />
+        </groupfilter>
+      </group>
+      <extract _.fcp.VConnDownstreamExtractsWithWarnings.true...user-specific='false' count='-1' enabled='true' object-id='' units='records'>
+        <connection access_mode='readonly' author-locale='en_US' class='hyper' dbname='Data/tableau-temp/#TableauTemp_00bqkn21wgm17p147tddc086mf2s.hyper' default-settings='hyper' schema='Extract' sslmode='' tablename='Extract' update-time='01/26/2026 07:38:29 AM' username='tableau_internal_user'>
+          <relation type='collection'>
+            <relation name='strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24' table='[Extract].[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24]' type='table' />
+            <relation name='developer_leaderboard.csv_4D1B59AFBAAC4F8594B201BA012FA711' table='[Extract].[developer_leaderboard.csv_4D1B59AFBAAC4F8594B201BA012FA711]' type='table' />
+            <relation name='exec_kpis.csv_C86395D47CAB48588BB6214B45F51521' table='[Extract].[exec_kpis.csv_C86395D47CAB48588BB6214B45F51521]' type='table' />
+            <relation name='genre_summary.csv_BD1A2BD310CC48DBAD1B865FAE44BC17' table='[Extract].[genre_summary.csv_BD1A2BD310CC48DBAD1B865FAE44BC17]' type='table' />
+            <relation name='performance_summary.csv_046A79AAB4924554AAD749E08B13F418' table='[Extract].[performance_summary.csv_046A79AAB4924554AAD749E08B13F418]' type='table' />
+          </relation>
+          <cols>
+            <map key='[avg_languages (performance_summary.csv)]' value='[performance_summary.csv_046A79AAB4924554AAD749E08B13F418].[avg_languages]' />
+            <map key='[avg_languages]' value='[exec_kpis.csv_C86395D47CAB48588BB6214B45F51521].[avg_languages]' />
+            <map key='[avg_rating (genre_summary.csv)]' value='[genre_summary.csv_BD1A2BD310CC48DBAD1B865FAE44BC17].[avg_rating]' />
+            <map key='[avg_rating]' value='[developer_leaderboard.csv_4D1B59AFBAAC4F8594B201BA012FA711].[avg_rating]' />
+            <map key='[avg_rating_count (performance_summary.csv)]' value='[performance_summary.csv_046A79AAB4924554AAD749E08B13F418].[avg_rating_count]' />
+            <map key='[avg_rating_count]' value='[exec_kpis.csv_C86395D47CAB48588BB6214B45F51521].[avg_rating_count]' />
+            <map key='[avg_ratings_per_month]' value='[exec_kpis.csv_C86395D47CAB48588BB6214B45F51521].[avg_ratings_per_month]' />
+            <map key='[avg_success_index (developer_leaderboard.csv)]' value='[developer_leaderboard.csv_4D1B59AFBAAC4F8594B201BA012FA711].[avg_success_index]' />
+            <map key='[avg_success_index (genre_summary.csv)]' value='[genre_summary.csv_BD1A2BD310CC48DBAD1B865FAE44BC17].[avg_success_index]' />
+            <map key='[avg_success_index (performance_summary.csv)]' value='[performance_summary.csv_046A79AAB4924554AAD749E08B13F418].[avg_success_index]' />
+            <map key='[avg_success_index]' value='[exec_kpis.csv_C86395D47CAB48588BB6214B45F51521].[avg_success_index]' />
+            <map key='[avg_user_rating (exec_kpis.csv)]' value='[exec_kpis.csv_C86395D47CAB48588BB6214B45F51521].[avg_user_rating]' />
+            <map key='[avg_user_rating]' value='[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24].[avg_user_rating]' />
+            <map key='[avg_velocity]' value='[performance_summary.csv_046A79AAB4924554AAD749E08B13F418].[avg_velocity]' />
+            <map key='[developer (developer_leaderboard.csv)]' value='[developer_leaderboard.csv_4D1B59AFBAAC4F8594B201BA012FA711].[developer]' />
+            <map key='[developer]' value='[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24].[developer]' />
+            <map key='[games (genre_summary.csv)]' value='[genre_summary.csv_BD1A2BD310CC48DBAD1B865FAE44BC17].[games]' />
+            <map key='[games]' value='[performance_summary.csv_046A79AAB4924554AAD749E08B13F418].[games]' />
+            <map key='[games_published]' value='[developer_leaderboard.csv_4D1B59AFBAAC4F8594B201BA012FA711].[games_published]' />
+            <map key='[has_iap]' value='[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24].[has_iap]' />
+            <map key='[id]' value='[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24].[id]' />
+            <map key='[is_free]' value='[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24].[is_free]' />
+            <map key='[language_count]' value='[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24].[language_count]' />
+            <map key='[name]' value='[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24].[name]' />
+            <map key='[original_release_date]' value='[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24].[original_release_date]' />
+            <map key='[pct_free (performance_summary.csv)]' value='[performance_summary.csv_046A79AAB4924554AAD749E08B13F418].[pct_free]' />
+            <map key='[pct_free]' value='[exec_kpis.csv_C86395D47CAB48588BB6214B45F51521].[pct_free]' />
+            <map key='[pct_with_iap (performance_summary.csv)]' value='[performance_summary.csv_046A79AAB4924554AAD749E08B13F418].[pct_with_iap]' />
+            <map key='[pct_with_iap]' value='[exec_kpis.csv_C86395D47CAB48588BB6214B45F51521].[pct_with_iap]' />
+            <map key='[price]' value='[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24].[price]' />
+            <map key='[primary_genre (genre_summary.csv)]' value='[genre_summary.csv_BD1A2BD310CC48DBAD1B865FAE44BC17].[primary_genre]' />
+            <map key='[primary_genre]' value='[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24].[primary_genre]' />
+            <map key='[ratings_per_month]' value='[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24].[ratings_per_month]' />
+            <map key='[success_index]' value='[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24].[success_index]' />
+            <map key='[success_tier (performance_summary.csv)]' value='[performance_summary.csv_046A79AAB4924554AAD749E08B13F418].[success_tier]' />
+            <map key='[success_tier]' value='[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24].[success_tier]' />
+            <map key='[total_games]' value='[exec_kpis.csv_C86395D47CAB48588BB6214B45F51521].[total_games]' />
+            <map key='[total_ratings (genre_summary.csv)]' value='[genre_summary.csv_BD1A2BD310CC48DBAD1B865FAE44BC17].[total_ratings]' />
+            <map key='[total_ratings]' value='[developer_leaderboard.csv_4D1B59AFBAAC4F8594B201BA012FA711].[total_ratings]' />
+            <map key='[user_rating_count]' value='[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24].[user_rating_count]' />
+          </cols>
+          <metadata-records>
+            <metadata-record class='column'>
+              <remote-name>id</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[id]</local-name>
+              <parent-name>[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24]</parent-name>
+              <remote-alias>id</remote-alias>
+              <ordinal>0</ordinal>
+              <family>strategy_games_kpi.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>16847</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>name</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[name]</local-name>
+              <parent-name>[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24]</parent-name>
+              <remote-alias>name</remote-alias>
+              <ordinal>1</ordinal>
+              <family>strategy_games_kpi.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>16847</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RGB' />
+              <object-id>[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>developer</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[developer]</local-name>
+              <parent-name>[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24]</parent-name>
+              <remote-alias>developer</remote-alias>
+              <ordinal>2</ordinal>
+              <family>strategy_games_kpi.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>4507</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RGB' />
+              <object-id>[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>primary_genre</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[primary_genre]</local-name>
+              <parent-name>[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24]</parent-name>
+              <remote-alias>primary_genre</remote-alias>
+              <ordinal>3</ordinal>
+              <family>strategy_games_kpi.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>21</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RGB' />
+              <object-id>[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>original_release_date</remote-name>
+              <remote-type>133</remote-type>
+              <local-name>[original_release_date]</local-name>
+              <parent-name>[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24]</parent-name>
+              <remote-alias>original_release_date</remote-alias>
+              <ordinal>4</ordinal>
+              <family>strategy_games_kpi.csv</family>
+              <local-type>date</local-type>
+              <aggregation>Year</aggregation>
+              <approx-count>2991</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>avg_user_rating</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[avg_user_rating]</local-name>
+              <parent-name>[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24]</parent-name>
+              <remote-alias>avg_user_rating</remote-alias>
+              <ordinal>5</ordinal>
+              <family>strategy_games_kpi.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>12</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>user_rating_count</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[user_rating_count]</local-name>
+              <parent-name>[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24]</parent-name>
+              <remote-alias>user_rating_count</remote-alias>
+              <ordinal>6</ordinal>
+              <family>strategy_games_kpi.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>879</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>price</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[price]</local-name>
+              <parent-name>[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24]</parent-name>
+              <remote-alias>price</remote-alias>
+              <ordinal>7</ordinal>
+              <family>strategy_games_kpi.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>24</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>is_free</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[is_free]</local-name>
+              <parent-name>[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24]</parent-name>
+              <remote-alias>is_free</remote-alias>
+              <ordinal>8</ordinal>
+              <family>strategy_games_kpi.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>2</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>has_iap</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[has_iap]</local-name>
+              <parent-name>[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24]</parent-name>
+              <remote-alias>has_iap</remote-alias>
+              <ordinal>9</ordinal>
+              <family>strategy_games_kpi.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>2</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>language_count</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[language_count]</local-name>
+              <parent-name>[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24]</parent-name>
+              <remote-alias>language_count</remote-alias>
+              <ordinal>10</ordinal>
+              <family>strategy_games_kpi.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>56</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>ratings_per_month</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[ratings_per_month]</local-name>
+              <parent-name>[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24]</parent-name>
+              <remote-alias>ratings_per_month</remote-alias>
+              <ordinal>11</ordinal>
+              <family>strategy_games_kpi.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>8796</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>success_index</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[success_index]</local-name>
+              <parent-name>[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24]</parent-name>
+              <remote-alias>success_index</remote-alias>
+              <ordinal>12</ordinal>
+              <family>strategy_games_kpi.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>200</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>success_tier</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[success_tier]</local-name>
+              <parent-name>[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24]</parent-name>
+              <remote-alias>success_tier</remote-alias>
+              <ordinal>13</ordinal>
+              <family>strategy_games_kpi.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>3</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RGB' />
+              <object-id>[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>developer</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[developer (developer_leaderboard.csv)]</local-name>
+              <parent-name>[developer_leaderboard.csv_4D1B59AFBAAC4F8594B201BA012FA711]</parent-name>
+              <remote-alias>developer</remote-alias>
+              <ordinal>14</ordinal>
+              <family>developer_leaderboard.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>535</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RGB' />
+              <object-id>[developer_leaderboard.csv_4D1B59AFBAAC4F8594B201BA012FA711]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>games_published</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[games_published]</local-name>
+              <parent-name>[developer_leaderboard.csv_4D1B59AFBAAC4F8594B201BA012FA711]</parent-name>
+              <remote-alias>games_published</remote-alias>
+              <ordinal>15</ordinal>
+              <family>developer_leaderboard.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>39</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[developer_leaderboard.csv_4D1B59AFBAAC4F8594B201BA012FA711]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>avg_success_index</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[avg_success_index (developer_leaderboard.csv)]</local-name>
+              <parent-name>[developer_leaderboard.csv_4D1B59AFBAAC4F8594B201BA012FA711]</parent-name>
+              <remote-alias>avg_success_index</remote-alias>
+              <ordinal>16</ordinal>
+              <family>developer_leaderboard.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>183</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[developer_leaderboard.csv_4D1B59AFBAAC4F8594B201BA012FA711]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>total_ratings</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[total_ratings]</local-name>
+              <parent-name>[developer_leaderboard.csv_4D1B59AFBAAC4F8594B201BA012FA711]</parent-name>
+              <remote-alias>total_ratings</remote-alias>
+              <ordinal>17</ordinal>
+              <family>developer_leaderboard.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>301</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[developer_leaderboard.csv_4D1B59AFBAAC4F8594B201BA012FA711]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>avg_rating</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[avg_rating]</local-name>
+              <parent-name>[developer_leaderboard.csv_4D1B59AFBAAC4F8594B201BA012FA711]</parent-name>
+              <remote-alias>avg_rating</remote-alias>
+              <ordinal>18</ordinal>
+              <family>developer_leaderboard.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>109</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[developer_leaderboard.csv_4D1B59AFBAAC4F8594B201BA012FA711]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>total_games</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[total_games]</local-name>
+              <parent-name>[exec_kpis.csv_C86395D47CAB48588BB6214B45F51521]</parent-name>
+              <remote-alias>total_games</remote-alias>
+              <ordinal>19</ordinal>
+              <family>exec_kpis.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>1</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[exec_kpis.csv_C86395D47CAB48588BB6214B45F51521]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>avg_success_index</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[avg_success_index]</local-name>
+              <parent-name>[exec_kpis.csv_C86395D47CAB48588BB6214B45F51521]</parent-name>
+              <remote-alias>avg_success_index</remote-alias>
+              <ordinal>20</ordinal>
+              <family>exec_kpis.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>1</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[exec_kpis.csv_C86395D47CAB48588BB6214B45F51521]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>avg_user_rating</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[avg_user_rating (exec_kpis.csv)]</local-name>
+              <parent-name>[exec_kpis.csv_C86395D47CAB48588BB6214B45F51521]</parent-name>
+              <remote-alias>avg_user_rating</remote-alias>
+              <ordinal>21</ordinal>
+              <family>exec_kpis.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>1</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[exec_kpis.csv_C86395D47CAB48588BB6214B45F51521]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>avg_rating_count</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[avg_rating_count]</local-name>
+              <parent-name>[exec_kpis.csv_C86395D47CAB48588BB6214B45F51521]</parent-name>
+              <remote-alias>avg_rating_count</remote-alias>
+              <ordinal>22</ordinal>
+              <family>exec_kpis.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>1</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[exec_kpis.csv_C86395D47CAB48588BB6214B45F51521]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>avg_ratings_per_month</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[avg_ratings_per_month]</local-name>
+              <parent-name>[exec_kpis.csv_C86395D47CAB48588BB6214B45F51521]</parent-name>
+              <remote-alias>avg_ratings_per_month</remote-alias>
+              <ordinal>23</ordinal>
+              <family>exec_kpis.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>1</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[exec_kpis.csv_C86395D47CAB48588BB6214B45F51521]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>pct_free</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[pct_free]</local-name>
+              <parent-name>[exec_kpis.csv_C86395D47CAB48588BB6214B45F51521]</parent-name>
+              <remote-alias>pct_free</remote-alias>
+              <ordinal>24</ordinal>
+              <family>exec_kpis.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>1</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[exec_kpis.csv_C86395D47CAB48588BB6214B45F51521]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>pct_with_iap</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[pct_with_iap]</local-name>
+              <parent-name>[exec_kpis.csv_C86395D47CAB48588BB6214B45F51521]</parent-name>
+              <remote-alias>pct_with_iap</remote-alias>
+              <ordinal>25</ordinal>
+              <family>exec_kpis.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>1</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[exec_kpis.csv_C86395D47CAB48588BB6214B45F51521]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>avg_languages</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[avg_languages]</local-name>
+              <parent-name>[exec_kpis.csv_C86395D47CAB48588BB6214B45F51521]</parent-name>
+              <remote-alias>avg_languages</remote-alias>
+              <ordinal>26</ordinal>
+              <family>exec_kpis.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>1</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[exec_kpis.csv_C86395D47CAB48588BB6214B45F51521]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>primary_genre</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[primary_genre (genre_summary.csv)]</local-name>
+              <parent-name>[genre_summary.csv_BD1A2BD310CC48DBAD1B865FAE44BC17]</parent-name>
+              <remote-alias>primary_genre</remote-alias>
+              <ordinal>27</ordinal>
+              <family>genre_summary.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>21</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RGB' />
+              <object-id>[genre_summary.csv_BD1A2BD310CC48DBAD1B865FAE44BC17]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>games</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[games (genre_summary.csv)]</local-name>
+              <parent-name>[genre_summary.csv_BD1A2BD310CC48DBAD1B865FAE44BC17]</parent-name>
+              <remote-alias>games</remote-alias>
+              <ordinal>28</ordinal>
+              <family>genre_summary.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>17</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[genre_summary.csv_BD1A2BD310CC48DBAD1B865FAE44BC17]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>avg_success_index</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[avg_success_index (genre_summary.csv)]</local-name>
+              <parent-name>[genre_summary.csv_BD1A2BD310CC48DBAD1B865FAE44BC17]</parent-name>
+              <remote-alias>avg_success_index</remote-alias>
+              <ordinal>29</ordinal>
+              <family>genre_summary.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>18</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[genre_summary.csv_BD1A2BD310CC48DBAD1B865FAE44BC17]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>total_ratings</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[total_ratings (genre_summary.csv)]</local-name>
+              <parent-name>[genre_summary.csv_BD1A2BD310CC48DBAD1B865FAE44BC17]</parent-name>
+              <remote-alias>total_ratings</remote-alias>
+              <ordinal>30</ordinal>
+              <family>genre_summary.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>21</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[genre_summary.csv_BD1A2BD310CC48DBAD1B865FAE44BC17]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>avg_rating</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[avg_rating (genre_summary.csv)]</local-name>
+              <parent-name>[genre_summary.csv_BD1A2BD310CC48DBAD1B865FAE44BC17]</parent-name>
+              <remote-alias>avg_rating</remote-alias>
+              <ordinal>31</ordinal>
+              <family>genre_summary.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>16</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[genre_summary.csv_BD1A2BD310CC48DBAD1B865FAE44BC17]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>success_tier</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[success_tier (performance_summary.csv)]</local-name>
+              <parent-name>[performance_summary.csv_046A79AAB4924554AAD749E08B13F418]</parent-name>
+              <remote-alias>success_tier</remote-alias>
+              <ordinal>32</ordinal>
+              <family>performance_summary.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>3</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RGB' />
+              <object-id>[performance_summary.csv_046A79AAB4924554AAD749E08B13F418]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>games</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[games]</local-name>
+              <parent-name>[performance_summary.csv_046A79AAB4924554AAD749E08B13F418]</parent-name>
+              <remote-alias>games</remote-alias>
+              <ordinal>33</ordinal>
+              <family>performance_summary.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>3</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[performance_summary.csv_046A79AAB4924554AAD749E08B13F418]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>avg_success_index</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[avg_success_index (performance_summary.csv)]</local-name>
+              <parent-name>[performance_summary.csv_046A79AAB4924554AAD749E08B13F418]</parent-name>
+              <remote-alias>avg_success_index</remote-alias>
+              <ordinal>34</ordinal>
+              <family>performance_summary.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>3</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[performance_summary.csv_046A79AAB4924554AAD749E08B13F418]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>avg_rating_count</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[avg_rating_count (performance_summary.csv)]</local-name>
+              <parent-name>[performance_summary.csv_046A79AAB4924554AAD749E08B13F418]</parent-name>
+              <remote-alias>avg_rating_count</remote-alias>
+              <ordinal>35</ordinal>
+              <family>performance_summary.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>3</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[performance_summary.csv_046A79AAB4924554AAD749E08B13F418]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>avg_velocity</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[avg_velocity]</local-name>
+              <parent-name>[performance_summary.csv_046A79AAB4924554AAD749E08B13F418]</parent-name>
+              <remote-alias>avg_velocity</remote-alias>
+              <ordinal>36</ordinal>
+              <family>performance_summary.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>3</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[performance_summary.csv_046A79AAB4924554AAD749E08B13F418]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>avg_languages</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[avg_languages (performance_summary.csv)]</local-name>
+              <parent-name>[performance_summary.csv_046A79AAB4924554AAD749E08B13F418]</parent-name>
+              <remote-alias>avg_languages</remote-alias>
+              <ordinal>37</ordinal>
+              <family>performance_summary.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>3</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[performance_summary.csv_046A79AAB4924554AAD749E08B13F418]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>pct_with_iap</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[pct_with_iap (performance_summary.csv)]</local-name>
+              <parent-name>[performance_summary.csv_046A79AAB4924554AAD749E08B13F418]</parent-name>
+              <remote-alias>pct_with_iap</remote-alias>
+              <ordinal>38</ordinal>
+              <family>performance_summary.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>3</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[performance_summary.csv_046A79AAB4924554AAD749E08B13F418]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>pct_free</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[pct_free (performance_summary.csv)]</local-name>
+              <parent-name>[performance_summary.csv_046A79AAB4924554AAD749E08B13F418]</parent-name>
+              <remote-alias>pct_free</remote-alias>
+              <ordinal>39</ordinal>
+              <family>performance_summary.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>3</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[performance_summary.csv_046A79AAB4924554AAD749E08B13F418]</object-id>
+            </metadata-record>
+          </metadata-records>
+        </connection>
+      </extract>
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <style>
+        <style-rule element='mark'>
+          <encoding attr='color' field='[:Measure Names]' type='palette'>
+            <map to='#4e79a7'>
+              <bucket>&quot;[federated.11hi6lp0oufima1bu70e717da9l8].[none:success_tier:nk]&quot;</bucket>
+            </map>
+            <map to='#4e79a7'>
+              <bucket>&quot;[federated.11hi6lp0oufima1bu70e717da9l8].[sum:avg_success_index (performance_summary.csv):qk]&quot;</bucket>
+            </map>
+            <map to='#76b7b2'>
+              <bucket>&quot;[federated.11hi6lp0oufima1bu70e717da9l8].[ctd:id:qk]&quot;</bucket>
+            </map>
+            <map to='#e15759'>
+              <bucket>&quot;[federated.11hi6lp0oufima1bu70e717da9l8].[__tableau_internal_object_id__].[cnt:developer_leaderboard.csv_4D1B59AFBAAC4F8594B201BA012FA711:qk]&quot;</bucket>
+            </map>
+            <map to='#f28e2b'>
+              <bucket>&quot;[federated.11hi6lp0oufima1bu70e717da9l8].[pcto:sum:games:qk]&quot;</bucket>
+            </map>
+            <map to='#f28e2b'>
+              <bucket>&quot;[federated.11hi6lp0oufima1bu70e717da9l8].[sum:games:qk]&quot;</bucket>
+            </map>
+          </encoding>
+          <encoding attr='color' field='[none:success_tier:nk]' type='palette'>
+            <map to='#59a14f'>
+              <bucket>&quot;High Performer&quot;</bucket>
+            </map>
+            <map to='#94e7a8'>
+              <bucket>&quot;Mid Performer&quot;</bucket>
+            </map>
+            <map to='#c7f296'>
+              <bucket>&quot;Low Performer&quot;</bucket>
+            </map>
+          </encoding>
+          <encoding attr='shape' field='[none:success_tier:nk]' type='shape'>
+            <map to='circle'>
+              <bucket>&quot;High Performer&quot;</bucket>
+            </map>
+            <map to='plus'>
+              <bucket>&quot;Mid Performer&quot;</bucket>
+            </map>
+            <map to='square'>
+              <bucket>&quot;Low Performer&quot;</bucket>
+            </map>
+          </encoding>
+        </style-rule>
+      </style>
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;United States&quot;' />
+      </semantic-values>
+      <field-sort-info field-sort-order-type='custom-order'>
+        <field-sort-custom-order field='primary_genre (genre_summary.csv)' />
+        <field-sort-custom-order field='games (genre_summary.csv)' />
+        <field-sort-custom-order field='avg_success_index (genre_summary.csv)' />
+        <field-sort-custom-order field='total_ratings (genre_summary.csv)' />
+        <field-sort-custom-order field='avg_rating (genre_summary.csv)' />
+      </field-sort-info>
+      <object-graph>
+        <objects>
+          <object caption='developer_leaderboard.csv' id='developer_leaderboard.csv_4D1B59AFBAAC4F8594B201BA012FA711'>
+            <properties context=''>
+              <relation connection='textscan.1b14vng0u0uyg91guq02i0xhvl9r' name='developer_leaderboard.csv' table='[developer_leaderboard#csv]' type='table'>
+                <columns character-set='UTF-8' header='yes' locale='en' separator=','>
+                  <column datatype='string' name='developer' ordinal='0' />
+                  <column datatype='integer' name='games_published' ordinal='1' />
+                  <column datatype='real' name='avg_success_index' ordinal='2' />
+                  <column datatype='integer' name='total_ratings' ordinal='3' />
+                  <column datatype='real' name='avg_rating' ordinal='4' />
+                </columns>
+              </relation>
+            </properties>
+            <properties context='extract'>
+              <relation name='developer_leaderboard.csv_4D1B59AFBAAC4F8594B201BA012FA711' table='[Extract].[developer_leaderboard.csv_4D1B59AFBAAC4F8594B201BA012FA711]' type='table' />
+            </properties>
+          </object>
+          <object caption='exec_kpis.csv' id='exec_kpis.csv_C86395D47CAB48588BB6214B45F51521'>
+            <properties context=''>
+              <relation connection='textscan.1b14vng0u0uyg91guq02i0xhvl9r' name='exec_kpis.csv' table='[exec_kpis#csv]' type='table'>
+                <columns character-set='UTF-8' header='yes' locale='en' separator=','>
+                  <column datatype='integer' name='total_games' ordinal='0' />
+                  <column datatype='real' name='avg_success_index' ordinal='1' />
+                  <column datatype='real' name='avg_user_rating' ordinal='2' />
+                  <column datatype='integer' name='avg_rating_count' ordinal='3' />
+                  <column datatype='real' name='avg_ratings_per_month' ordinal='4' />
+                  <column datatype='real' name='pct_free' ordinal='5' />
+                  <column datatype='real' name='pct_with_iap' ordinal='6' />
+                  <column datatype='real' name='avg_languages' ordinal='7' />
+                </columns>
+              </relation>
+            </properties>
+            <properties context='extract'>
+              <relation name='exec_kpis.csv_C86395D47CAB48588BB6214B45F51521' table='[Extract].[exec_kpis.csv_C86395D47CAB48588BB6214B45F51521]' type='table' />
+            </properties>
+          </object>
+          <object caption='genre_summary.csv' id='genre_summary.csv_BD1A2BD310CC48DBAD1B865FAE44BC17'>
+            <properties context=''>
+              <relation connection='textscan.1b14vng0u0uyg91guq02i0xhvl9r' name='genre_summary.csv' table='[genre_summary#csv]' type='table'>
+                <columns character-set='UTF-8' header='yes' locale='en' separator=','>
+                  <column datatype='string' name='primary_genre' ordinal='0' />
+                  <column datatype='integer' name='games' ordinal='1' />
+                  <column datatype='real' name='avg_success_index' ordinal='2' />
+                  <column datatype='integer' name='total_ratings' ordinal='3' />
+                  <column datatype='real' name='avg_rating' ordinal='4' />
+                </columns>
+              </relation>
+            </properties>
+            <properties context='extract'>
+              <relation name='genre_summary.csv_BD1A2BD310CC48DBAD1B865FAE44BC17' table='[Extract].[genre_summary.csv_BD1A2BD310CC48DBAD1B865FAE44BC17]' type='table' />
+            </properties>
+          </object>
+          <object caption='performance_summary.csv' id='performance_summary.csv_046A79AAB4924554AAD749E08B13F418'>
+            <properties context=''>
+              <relation connection='textscan.1b14vng0u0uyg91guq02i0xhvl9r' name='performance_summary.csv' table='[performance_summary#csv]' type='table'>
+                <columns character-set='UTF-8' header='yes' locale='en' separator=','>
+                  <column datatype='string' name='success_tier' ordinal='0' />
+                  <column datatype='integer' name='games' ordinal='1' />
+                  <column datatype='real' name='avg_success_index' ordinal='2' />
+                  <column datatype='integer' name='avg_rating_count' ordinal='3' />
+                  <column datatype='real' name='avg_velocity' ordinal='4' />
+                  <column datatype='real' name='avg_languages' ordinal='5' />
+                  <column datatype='real' name='pct_with_iap' ordinal='6' />
+                  <column datatype='real' name='pct_free' ordinal='7' />
+                </columns>
+              </relation>
+            </properties>
+            <properties context='extract'>
+              <relation name='performance_summary.csv_046A79AAB4924554AAD749E08B13F418' table='[Extract].[performance_summary.csv_046A79AAB4924554AAD749E08B13F418]' type='table' />
+            </properties>
+          </object>
+          <object caption='strategy_games_kpi.csv' id='strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24'>
+            <properties context=''>
+              <relation connection='textscan.1ev7h2u0tj3vav1cxy9nr147gzkq' name='strategy_games_kpi.csv' table='[strategy_games_kpi#csv]' type='table'>
+                <columns character-set='UTF-8' header='yes' locale='en' separator=','>
+                  <column datatype='integer' name='id' ordinal='0' />
+                  <column datatype='string' name='name' ordinal='1' />
+                  <column datatype='string' name='developer' ordinal='2' />
+                  <column datatype='string' name='primary_genre' ordinal='3' />
+                  <column datatype='date' name='original_release_date' ordinal='4' />
+                  <column datatype='real' name='avg_user_rating' ordinal='5' />
+                  <column datatype='integer' name='user_rating_count' ordinal='6' />
+                  <column datatype='real' name='price' ordinal='7' />
+                  <column datatype='integer' name='is_free' ordinal='8' />
+                  <column datatype='integer' name='has_iap' ordinal='9' />
+                  <column datatype='integer' name='language_count' ordinal='10' />
+                  <column datatype='real' name='ratings_per_month' ordinal='11' />
+                  <column datatype='real' name='success_index' ordinal='12' />
+                  <column datatype='string' name='success_tier' ordinal='13' />
+                </columns>
+              </relation>
+            </properties>
+            <properties context='extract'>
+              <relation name='strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24' table='[Extract].[strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24]' type='table' />
+            </properties>
+          </object>
+        </objects>
+        <relationships>
+          <relationship>
+            <expression op='='>
+              <expression op='[developer]' />
+              <expression op='[developer (developer_leaderboard.csv)]' />
+            </expression>
+            <first-end-point object-id='strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24' />
+            <second-end-point object-id='developer_leaderboard.csv_4D1B59AFBAAC4F8594B201BA012FA711' />
+          </relationship>
+          <relationship>
+            <expression op='='>
+              <expression op='[avg_user_rating]' />
+              <expression op='[avg_user_rating (exec_kpis.csv)]' />
+            </expression>
+            <first-end-point object-id='strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24' />
+            <second-end-point object-id='exec_kpis.csv_C86395D47CAB48588BB6214B45F51521' />
+          </relationship>
+          <relationship>
+            <expression op='='>
+              <expression op='[primary_genre]' />
+              <expression op='[primary_genre (genre_summary.csv)]' />
+            </expression>
+            <first-end-point object-id='strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24' />
+            <second-end-point object-id='genre_summary.csv_BD1A2BD310CC48DBAD1B865FAE44BC17' />
+          </relationship>
+          <relationship>
+            <expression op='='>
+              <expression op='[success_tier]' />
+              <expression op='[success_tier (performance_summary.csv)]' />
+            </expression>
+            <first-end-point object-id='strategy_games_kpi.csv_42FDBA45C55A4406923CEAD995A04C24' />
+            <second-end-point object-id='performance_summary.csv_046A79AAB4924554AAD749E08B13F418' />
+          </relationship>
+        </relationships>
+      </object-graph>
+    </datasource>
+  </datasources>
+  <actions>
+    <action caption='Global Filter' name='[Action1_F424E067E7244142A17EF1CE73A8283D]'>
+      <activation auto-clear='true' type='on-select' />
+      <source dashboard='Strategy Games Market: Success &amp; Growth' type='sheet'>
+        <exclude-sheet name='IAP Impact' />
+        <exclude-sheet name='Genre Performance' />
+        <exclude-sheet name='Relationship View' />
+        <exclude-sheet name='Market Over Time' />
+        <exclude-sheet name='Developer Leaderboard' />
+      </source>
+      <command command='tsc:tsl-filter'>
+        <param name='special-fields' value='all' />
+        <param name='target' value='Strategy Games Market: Success &amp; Growth' />
+      </command>
+    </action>
+    <action caption='Developer Drilldown' name='[Action2_F479C8D69E75443582CA90573164582C]'>
+      <activation auto-clear='true' type='on-select' />
+      <source type='all'>
+        <exclude-sheet name='Success Distribution by Tier' />
+        <exclude-sheet name='Pricing Impact' />
+        <exclude-sheet name='Market Over Time' />
+        <exclude-sheet name='Localization Impact' />
+        <exclude-sheet name='IAP Impact' />
+        <exclude-sheet name='Genre Performance' />
+        <exclude-sheet name='Relationship View' />
+        <exclude-sheet name='Executive KPIs' />
+        <exclude-sheet name='Developer Leaderboard' />
+      </source>
+      <link caption='Developer Drilldown' delimiter=',' escape='\' expression='tsl:Strategy%20Games%20Market%3A%20Success%20%26%20Growth?%5Bfederated.11hi6lp0oufima1bu70e717da9l8%5D.%5Bdeveloper%5D~s0=&lt;[federated.11hi6lp0oufima1bu70e717da9l8].[developer]~na&gt;' include-null='true' multi-select='true' url-escape='true' />
+      <command command='tsc:tsl-filter'>
+        <param name='exclude' value='Success Distribution by Tier,Strategy Map,Pricing Impact,Market Over Time,Localization Impact,IAP Impact,Genre Performance,Relationship View' />
+        <param name='target' value='Strategy Games Market: Success &amp; Growth' />
+      </command>
+    </action>
+    <action caption='Success Highlight' name='[Action3_F18D9E7C5ABB4ABFBDD4E88ED3562B99]'>
+      <activation auto-clear='true' type='on-hover' />
+      <source dashboard='Strategy Games Market: Success &amp; Growth' type='sheet'>
+        <exclude-sheet name='Pricing Impact' />
+        <exclude-sheet name='Market Over Time' />
+        <exclude-sheet name='Localization Impact' />
+        <exclude-sheet name='IAP Impact' />
+        <exclude-sheet name='Genre Performance' />
+        <exclude-sheet name='Relationship View' />
+        <exclude-sheet name='Developer Leaderboard' />
+      </source>
+      <command command='tsc:brush'>
+        <param name='field-captions' value='Success Tier' />
+        <param name='target' value='Strategy Games Market: Success &amp; Growth' />
+      </command>
+    </action>
+    <datasources>
+      <datasource caption='strategy_games_kpi.csv+ (Multiple Connections)' name='federated.11hi6lp0oufima1bu70e717da9l8' />
+    </datasources>
+    <datasource-dependencies datasource='federated.11hi6lp0oufima1bu70e717da9l8'>
+      <column caption='Developer' datatype='string' name='[developer]' role='dimension' type='nominal' />
+    </datasource-dependencies>
+  </actions>
+  <worksheets>
+    <worksheet name='Developer Leaderboard'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#4e79a7' fontname='Tableau Book'>Developer Leaderboard</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='strategy_games_kpi.csv+ (Multiple Connections)' name='federated.11hi6lp0oufima1bu70e717da9l8' />
+          </datasources>
+          <datasource-dependencies datasource='federated.11hi6lp0oufima1bu70e717da9l8'>
+            <column caption='Language Buckets' datatype='string' name='[Calculation_0757457872232448]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [language_count] &gt; 10 THEN &quot;10+&quot;&#10;ELSEIF [language_count] &gt; 5 THEN &quot;6–10&quot;&#10;ELSEIF [language_count] &gt; 1 THEN &quot;2–5&quot;&#10;ELSE &quot;1&quot;&#10;END' />
+            </column>
+            <column caption='Avg Success Index (Developer Leaderboard.Csv)' datatype='real' name='[avg_success_index (developer_leaderboard.csv)]' role='measure' type='quantitative' />
+            <column caption='Developer (Developer Leaderboard.Csv)' datatype='string' name='[developer (developer_leaderboard.csv)]' role='dimension' type='nominal' />
+            <column caption='Games Published' datatype='integer' name='[games_published]' role='measure' type='quantitative' />
+            <column caption='Language Count' datatype='integer' name='[language_count]' role='measure' type='quantitative' />
+            <column-instance column='[developer (developer_leaderboard.csv)]' derivation='None' name='[none:developer (developer_leaderboard.csv):nk]' pivot='key' type='nominal' />
+            <column-instance column='[ratings_per_month]' derivation='None' name='[none:ratings_per_month:ok]' pivot='key' type='ordinal' />
+            <column caption='Ratings Per Month' datatype='real' name='[ratings_per_month]' role='dimension' type='quantitative' />
+            <column caption='Success Tier (Performance Summary.Csv)' datatype='string' name='[success_tier (performance_summary.csv)]' role='dimension' type='nominal' />
+            <column caption='Success Tier' datatype='string' name='[success_tier]' role='dimension' type='nominal' />
+            <column-instance column='[avg_success_index (developer_leaderboard.csv)]' derivation='Sum' name='[sum:avg_success_index (developer_leaderboard.csv):qk]' pivot='key' type='quantitative' />
+            <column-instance column='[games_published]' derivation='Sum' name='[sum:games_published:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[total_ratings]' derivation='Sum' name='[sum:total_ratings:qk]' pivot='key' type='quantitative' />
+            <column caption='Total Ratings' datatype='integer' name='[total_ratings]' role='measure' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.11hi6lp0oufima1bu70e717da9l8].[Action (Language Buckets)]'>
+            <groupfilter function='level-members' level='[Calculation_0757457872232448]' user:ui-action-filter='[Action1_F424E067E7244142A17EF1CE73A8283D]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.11hi6lp0oufima1bu70e717da9l8].[Action (Ratings Per Month)]'>
+            <groupfilter function='level-members' level='[none:ratings_per_month:ok]' user:ui-action-filter='[Action1_F424E067E7244142A17EF1CE73A8283D]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.11hi6lp0oufima1bu70e717da9l8].[Action (Success Tier (Performance Summary.Csv),Success Tier)]'>
+            <groupfilter function='crossjoin' user:ui-action-filter='[Action1_F424E067E7244142A17EF1CE73A8283D]' user:ui-enumeration='all' user:ui-marker='enumerate'>
+              <groupfilter function='level-members' level='[success_tier (performance_summary.csv)]' />
+              <groupfilter function='level-members' level='[success_tier]' />
+            </groupfilter>
+          </filter>
+          <computed-sort column='[federated.11hi6lp0oufima1bu70e717da9l8].[none:developer (developer_leaderboard.csv):nk]' direction='DESC' using='[federated.11hi6lp0oufima1bu70e717da9l8].[sum:avg_success_index (developer_leaderboard.csv):qk]' />
+          <slices>
+            <column>[federated.11hi6lp0oufima1bu70e717da9l8].[Action (Ratings Per Month)]</column>
+            <column>[federated.11hi6lp0oufima1bu70e717da9l8].[Action (Success Tier (Performance Summary.Csv),Success Tier)]</column>
+            <column>[federated.11hi6lp0oufima1bu70e717da9l8].[Action (Language Buckets)]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <format attr='title' class='0' field='[federated.11hi6lp0oufima1bu70e717da9l8].[sum:avg_success_index (developer_leaderboard.csv):qk]' scope='cols' value='Avg Success Index' />
+          </style-rule>
+          <style-rule element='mark'>
+            <encoding attr='color' field='[federated.11hi6lp0oufima1bu70e717da9l8].[sum:total_ratings:qk]' palette='green_gold_10_0' reverse='true' type='interpolated' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='display-field-labels' scope='rows' value='false' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <color column='[federated.11hi6lp0oufima1bu70e717da9l8].[sum:total_ratings:qk]' />
+            </encodings>
+          </pane>
+          <pane id='1' selection-relaxation-option='selection-relaxation-allow' x-axis-name='[federated.11hi6lp0oufima1bu70e717da9l8].[sum:avg_success_index (developer_leaderboard.csv):qk]'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <mark-sizing mark-sizing-setting='marks-scaling-off' />
+            <encodings>
+              <color column='[federated.11hi6lp0oufima1bu70e717da9l8].[sum:total_ratings:qk]' />
+              <size column='[federated.11hi6lp0oufima1bu70e717da9l8].[sum:games_published:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='size' value='1.9010497331619263' />
+              </style-rule>
+            </style>
+          </pane>
+          <pane id='2' selection-relaxation-option='selection-relaxation-allow' x-axis-name='[federated.11hi6lp0oufima1bu70e717da9l8].[sum:avg_success_index (developer_leaderboard.csv):qk]' x-index='1'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Circle' />
+            <mark-sizing mark-sizing-setting='marks-scaling-off' />
+            <encodings>
+              <color column='[federated.11hi6lp0oufima1bu70e717da9l8].[sum:total_ratings:qk]' />
+              <text column='[federated.11hi6lp0oufima1bu70e717da9l8].[sum:games_published:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='size' value='1.9010497331619263' />
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.11hi6lp0oufima1bu70e717da9l8].[none:developer (developer_leaderboard.csv):nk]</rows>
+        <cols>([federated.11hi6lp0oufima1bu70e717da9l8].[sum:avg_success_index (developer_leaderboard.csv):qk] + [federated.11hi6lp0oufima1bu70e717da9l8].[sum:avg_success_index (developer_leaderboard.csv):qk])</cols>
+      </table>
+      <simple-id uuid='{216D06D7-A35B-4BB7-856B-E7F0B901CEF2}' />
+    </worksheet>
+    <worksheet name='Executive KPIs'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#4e79a7'>Executive KPIs</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='strategy_games_kpi.csv+ (Multiple Connections)' name='federated.11hi6lp0oufima1bu70e717da9l8' />
+          </datasources>
+          <datasource-dependencies datasource='federated.11hi6lp0oufima1bu70e717da9l8'>
+            <column-instance column='[success_index]' derivation='Avg' name='[avg:success_index:qk]' pivot='key' type='quantitative' />
+            <column caption='Original Release Date' datatype='date' name='[original_release_date]' role='dimension' type='ordinal' />
+            <column caption='Success Index' datatype='real' name='[success_index]' role='measure' type='quantitative' />
+            <column-instance column='[original_release_date]' derivation='Year' name='[yr:original_release_date:ok]' pivot='key' type='ordinal' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' value='99' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane id='9' selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Line' />
+            <customized-tooltip>
+              <formatted-text>
+                <run bold='true' fontcolor='#000000' fontname='Benton Sans Book'>KPI Name:</run>
+                <run fontcolor='#000000' fontname='Benton Sans Book'> &lt;Succed Index&gt;</run>
+                <run>Æ&#10;</run>
+                <run bold='true' fontcolor='#000000' fontname='Benton Sans Book'>Latest period:</run>
+                <run fontcolor='#000000' fontname='Benton Sans Book'> &lt;month/year&gt;</run>
+                <run>Æ&#10;</run>
+                <run bold='true' fontcolor='#000000' fontname='Benton Sans Book'>Change vs previous period:</run>
+                <run fontcolor='#000000' fontname='Benton Sans Book'> +/– &lt;value&gt; and +/– &lt;percent&gt;</run>
+                <run>Æ&#10;</run>
+                <run bold='true' fontcolor='#000000' fontname='Benton Sans Book'>Change vs overall average:</run>
+                <run fontcolor='#000000' fontname='Benton Sans Book'> +/– &lt;value&gt;</run>
+                <run>Æ&#10;</run>
+                <run bold='true' fontcolor='#000000' fontname='Benton Sans Book'>Best period:</run>
+                <run fontcolor='#000000' fontname='Benton Sans Book'> &lt;month/year&gt; (&lt;value&gt;)</run>
+                <run>Æ&#10;</run>
+                <run bold='true' fontcolor='#000000' fontname='Benton Sans Book'>Worst period:</run>
+                <run fontcolor='#000000' fontname='Benton Sans Book'> &lt;month/year&gt; (&lt;value&gt;</run>
+              </formatted-text>
+            </customized-tooltip>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='mark-labels-show' value='false' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.11hi6lp0oufima1bu70e717da9l8].[avg:success_index:qk]</rows>
+        <cols>[federated.11hi6lp0oufima1bu70e717da9l8].[yr:original_release_date:ok]</cols>
+      </table>
+      <simple-id uuid='{BBF821C2-0425-4C55-8608-459300CB54C0}' />
+    </worksheet>
+    <worksheet name='Genre Performance'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#4e79a7' fontname='Tableau Book'>Genre Performance</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='strategy_games_kpi.csv+ (Multiple Connections)' name='federated.11hi6lp0oufima1bu70e717da9l8' />
+          </datasources>
+          <datasource-dependencies datasource='federated.11hi6lp0oufima1bu70e717da9l8'>
+            <column caption='Language Buckets' datatype='string' name='[Calculation_0757457872232448]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [language_count] &gt; 10 THEN &quot;10+&quot;&#10;ELSEIF [language_count] &gt; 5 THEN &quot;6–10&quot;&#10;ELSEIF [language_count] &gt; 1 THEN &quot;2–5&quot;&#10;ELSE &quot;1&quot;&#10;END' />
+            </column>
+            <column caption='Avg Success Index (Genre Summary.Csv)' datatype='real' name='[avg_success_index (genre_summary.csv)]' role='measure' type='quantitative' />
+            <column caption='Games (Genre Summary.Csv)' datatype='integer' name='[games (genre_summary.csv)]' role='measure' type='quantitative' />
+            <column caption='Language Count' datatype='integer' name='[language_count]' role='measure' type='quantitative' />
+            <column-instance column='[primary_genre (genre_summary.csv)]' derivation='None' name='[none:primary_genre (genre_summary.csv):nk]' pivot='key' type='nominal' />
+            <column-instance column='[ratings_per_month]' derivation='None' name='[none:ratings_per_month:ok]' pivot='key' type='ordinal' />
+            <column caption='Primary Genre (Genre Summary.Csv)' datatype='string' name='[primary_genre (genre_summary.csv)]' role='dimension' type='nominal' />
+            <column caption='Ratings Per Month' datatype='real' name='[ratings_per_month]' role='dimension' type='quantitative' />
+            <column caption='Success Tier (Performance Summary.Csv)' datatype='string' name='[success_tier (performance_summary.csv)]' role='dimension' type='nominal' />
+            <column caption='Success Tier' datatype='string' name='[success_tier]' role='dimension' type='nominal' />
+            <column-instance column='[avg_success_index (genre_summary.csv)]' derivation='Sum' name='[sum:avg_success_index (genre_summary.csv):qk]' pivot='key' type='quantitative' />
+            <column-instance column='[games (genre_summary.csv)]' derivation='Sum' name='[sum:games (genre_summary.csv):qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.11hi6lp0oufima1bu70e717da9l8].[Action (Language Buckets)]'>
+            <groupfilter function='level-members' level='[Calculation_0757457872232448]' user:ui-action-filter='[Action1_F424E067E7244142A17EF1CE73A8283D]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.11hi6lp0oufima1bu70e717da9l8].[Action (Ratings Per Month)]'>
+            <groupfilter function='level-members' level='[none:ratings_per_month:ok]' user:ui-action-filter='[Action1_F424E067E7244142A17EF1CE73A8283D]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.11hi6lp0oufima1bu70e717da9l8].[Action (Success Tier (Performance Summary.Csv),Success Tier)]'>
+            <groupfilter function='crossjoin' user:ui-action-filter='[Action1_F424E067E7244142A17EF1CE73A8283D]' user:ui-enumeration='all' user:ui-marker='enumerate'>
+              <groupfilter function='level-members' level='[success_tier (performance_summary.csv)]' />
+              <groupfilter function='level-members' level='[success_tier]' />
+            </groupfilter>
+          </filter>
+          <slices>
+            <column>[federated.11hi6lp0oufima1bu70e717da9l8].[Action (Ratings Per Month)]</column>
+            <column>[federated.11hi6lp0oufima1bu70e717da9l8].[Action (Success Tier (Performance Summary.Csv),Success Tier)]</column>
+            <column>[federated.11hi6lp0oufima1bu70e717da9l8].[Action (Language Buckets)]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='mark'>
+            <encoding attr='color' field='[federated.11hi6lp0oufima1bu70e717da9l8].[sum:games (genre_summary.csv):qk]' palette='green_gold_10_0' type='interpolated' />
+            <encoding attr='size-bar' field='[federated.11hi6lp0oufima1bu70e717da9l8].[sum:avg_success_index (genre_summary.csv):qk]' field-type='quantitative' max-size='1' min-size='0.005' type='centersize' />
+            <encoding attr='color' field='[federated.11hi6lp0oufima1bu70e717da9l8].[sum:avg_success_index (genre_summary.csv):qk]' palette='green_gold_10_0' type='interpolated' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='on' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <size column='[federated.11hi6lp0oufima1bu70e717da9l8].[sum:avg_success_index (genre_summary.csv):qk]' />
+              <color column='[federated.11hi6lp0oufima1bu70e717da9l8].[sum:avg_success_index (genre_summary.csv):qk]' />
+              <text column='[federated.11hi6lp0oufima1bu70e717da9l8].[none:primary_genre (genre_summary.csv):nk]' />
+              <text column='[federated.11hi6lp0oufima1bu70e717da9l8].[sum:games (genre_summary.csv):qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='mark-labels-line-first' value='true' />
+                <format attr='mark-labels-line-last' value='true' />
+                <format attr='mark-labels-range-min' value='true' />
+                <format attr='mark-labels-range-max' value='true' />
+                <format attr='mark-labels-mode' value='all' />
+                <format attr='mark-labels-range-scope' value='pane' />
+                <format attr='mark-labels-range-field' value='' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid='{F156C520-7CEA-4587-9256-68CB1D280C84}' />
+    </worksheet>
+    <worksheet name='IAP Impact'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#4e79a7' fontname='Tableau Book'>In App Purchases Impact</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='strategy_games_kpi.csv+ (Multiple Connections)' name='federated.11hi6lp0oufima1bu70e717da9l8' />
+          </datasources>
+          <datasource-dependencies datasource='federated.11hi6lp0oufima1bu70e717da9l8'>
+            <column-instance column='[has_iap]' derivation='Attribute' name='[attr:has_iap:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[success_index]' derivation='Avg' name='[avg:success_index:qk]' pivot='key' type='quantitative' />
+            <column caption='Has Iap' datatype='integer' name='[has_iap]' role='measure' type='quantitative' />
+            <column caption='Success Index' datatype='real' name='[success_index]' role='measure' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='false' />
+        </view>
+        <style>
+          <style-rule element='header'>
+            <format attr='background-color' field='[federated.11hi6lp0oufima1bu70e717da9l8].[attr:has_iap:qk]' value='#ffffff' />
+          </style-rule>
+          <style-rule element='mark'>
+            <encoding attr='color' field='[federated.11hi6lp0oufima1bu70e717da9l8].[avg:success_index:qk]' palette='green_10_0' type='interpolated' />
+          </style-rule>
+          <style-rule element='refline'>
+            <format attr='fill-above' id='refline0' value='#00000000' />
+            <format attr='fill-below' id='refline0' value='#00000000' />
+            <format attr='fill-above' id='refline1' value='#00000000' />
+            <format attr='fill-below' id='refline1' value='#e8edda' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+          </pane>
+        </panes>
+        <rows>[federated.11hi6lp0oufima1bu70e717da9l8].[avg:success_index:qk]</rows>
+        <cols>[federated.11hi6lp0oufima1bu70e717da9l8].[attr:has_iap:qk]</cols>
+      </table>
+      <simple-id uuid='{E0273619-1010-4B1D-A800-F3E4D8B5C897}' />
+    </worksheet>
+    <worksheet name='KPI – Success Index'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#4e79a7' fontname='Tableau Book'>KPI – Success Index</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='strategy_games_kpi.csv+ (Multiple Connections)' name='federated.11hi6lp0oufima1bu70e717da9l8' />
+          </datasources>
+          <datasource-dependencies datasource='federated.11hi6lp0oufima1bu70e717da9l8'>
+            <column caption='Prev' datatype='real' name='[Calculation_0941901561843713]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='LOOKUP(AVG([success_index]), -1)'>
+                <table-calc ordering-type='Rows' />
+              </calculation>
+            </column>
+            <column caption='MoM Diff' datatype='real' name='[Calculation_0941901561942018]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='AVG([success_index]) - [Calculation_0941901561843713]'>
+                <table-calc ordering-type='Rows' />
+              </calculation>
+            </column>
+            <column caption='MoM %' datatype='real' name='[Calculation_0941901561999363]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='IF [Calculation_0941901561843713] != 0 THEN [Calculation_0941901561942018]/[Calculation_0941901561843713] END'>
+                <table-calc ordering-type='Rows' />
+              </calculation>
+            </column>
+            <column caption='MoM Arrow' datatype='string' name='[Calculation_0941901562093572]' role='measure' type='nominal'>
+              <calculation class='tableau' formula='IF [Calculation_0941901561942018] &gt; 0 THEN &quot;▲&quot; ELSEIF [Calculation_0941901561942018] &lt; 0 THEN &quot;▼&quot; ELSE &quot;●&quot; END'>
+                <table-calc ordering-type='Rows' />
+              </calculation>
+            </column>
+            <column caption='Avg12' datatype='real' name='[Calculation_0941901562171397]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='WINDOW_AVG(AVG([success_index]), -11, 0)'>
+                <table-calc ordering-type='Rows' />
+              </calculation>
+            </column>
+            <column caption='Vs12' datatype='real' name='[Calculation_0941901562236934]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='AVG([success_index]) - [Calculation_0941901562171397]'>
+                <table-calc ordering-type='Rows' />
+              </calculation>
+            </column>
+            <column-instance column='[success_index]' derivation='Avg' name='[avg:success_index:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[original_release_date]' derivation='Month' name='[mn:original_release_date:ok]' pivot='key' type='ordinal' />
+            <column caption='Original Release Date' datatype='date' name='[original_release_date]' role='dimension' type='ordinal' />
+            <column caption='Success Index' datatype='real' name='[success_index]' role='measure' type='quantitative' />
+            <column-instance column='[Calculation_0941901561843713]' derivation='User' name='[usr:Calculation_0941901561843713:qk]' pivot='key' type='quantitative'>
+              <table-calc ordering-type='Rows' />
+            </column-instance>
+            <column-instance column='[Calculation_0941901561942018]' derivation='User' name='[usr:Calculation_0941901561942018:qk]' pivot='key' type='quantitative'>
+              <table-calc ordering-type='Rows' />
+              <table-calc field='[federated.11hi6lp0oufima1bu70e717da9l8].[Calculation_0941901561843713]' ordering-type='Rows' />
+            </column-instance>
+            <column-instance column='[Calculation_0941901561999363]' derivation='User' name='[usr:Calculation_0941901561999363:qk:2]' pivot='key' type='quantitative'>
+              <table-calc ordering-type='Rows' />
+              <table-calc field='[federated.11hi6lp0oufima1bu70e717da9l8].[Calculation_0941901561942018]' ordering-type='Rows' />
+              <table-calc field='[federated.11hi6lp0oufima1bu70e717da9l8].[Calculation_0941901561843713]' ordering-field='[federated.11hi6lp0oufima1bu70e717da9l8].[mn:original_release_date:ok]' ordering-type='Field' />
+            </column-instance>
+            <column-instance column='[Calculation_0941901562093572]' derivation='User' name='[usr:Calculation_0941901562093572:nk]' pivot='key' type='nominal'>
+              <table-calc ordering-type='Rows' />
+              <table-calc field='[federated.11hi6lp0oufima1bu70e717da9l8].[Calculation_0941901561843713]' ordering-type='Rows' />
+              <table-calc field='[federated.11hi6lp0oufima1bu70e717da9l8].[Calculation_0941901561942018]' ordering-type='Rows' />
+            </column-instance>
+            <column-instance column='[Calculation_0941901562171397]' derivation='User' name='[usr:Calculation_0941901562171397:qk]' pivot='key' type='quantitative'>
+              <table-calc ordering-type='Rows' />
+            </column-instance>
+            <column-instance column='[Calculation_0941901562236934]' derivation='User' name='[usr:Calculation_0941901562236934:qk]' pivot='key' type='quantitative'>
+              <table-calc ordering-type='Rows' />
+              <table-calc field='[federated.11hi6lp0oufima1bu70e717da9l8].[Calculation_0941901562171397]' ordering-type='Rows' />
+            </column-instance>
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <lod column='[federated.11hi6lp0oufima1bu70e717da9l8].[usr:Calculation_0941901562171397:qk]' />
+              <lod column='[federated.11hi6lp0oufima1bu70e717da9l8].[usr:Calculation_0941901561999363:qk:2]' />
+              <lod column='[federated.11hi6lp0oufima1bu70e717da9l8].[usr:Calculation_0941901562093572:nk]' />
+              <lod column='[federated.11hi6lp0oufima1bu70e717da9l8].[usr:Calculation_0941901561942018:qk]' />
+              <lod column='[federated.11hi6lp0oufima1bu70e717da9l8].[usr:Calculation_0941901561843713:qk]' />
+              <lod column='[federated.11hi6lp0oufima1bu70e717da9l8].[usr:Calculation_0941901562236934:qk]' />
+            </encodings>
+            <customized-tooltip>
+              <formatted-text>
+                <run bold='true' fontcolor='#499894' fontname='Benton Sans Book' fontsize='12'>Month</run>
+                <run bold='true' fontcolor='#499894' fontname='Benton Sans Book'>:</run>
+                <run fontcolor='#000000' fontname='Benton Sans Book'>Æ </run>
+                <run bold='true' fontcolor='#e15759' fontname='Benton Sans Book' fontsize='14'><![CDATA[<[federated.11hi6lp0oufima1bu70e717da9l8].[mn:original_release_date:ok]>]]></run>
+                <run>Æ&#10;&#10;</run>
+                <run bold='true' fontcolor='#499894' fontname='Benton Sans Book' fontsize='12'>Succes Index:</run>
+                <run fontcolor='#000000' fontname='Benton Sans Book'>Æ </run>
+                <run bold='true' fontcolor='#e15759' fontname='Benton Sans Book' fontsize='14'><![CDATA[<[federated.11hi6lp0oufima1bu70e717da9l8].[avg:success_index:qk]>]]></run>
+                <run>Æ&#10;&#10;</run>
+                <run bold='true' fontcolor='#499894' fontname='Benton Sans Book' fontsize='12'>Month on Month Change:</run>
+                <run bold='true' fontcolor='#e15759' fontname='Benton Sans Book' fontsize='14'><![CDATA[ <[federated.11hi6lp0oufima1bu70e717da9l8].[usr:Calculation_0941901562093572:nk]> <[federated.11hi6lp0oufima1bu70e717da9l8].[usr:Calculation_0941901561942018:qk]> (<[federated.11hi6lp0oufima1bu70e717da9l8].[usr:Calculation_0941901561999363:qk:2]>)]]></run>
+                <run>Æ&#10;&#10;</run>
+                <run bold='true' fontcolor='#499894' fontname='Benton Sans Book' fontsize='12'>Vs 12-mo avg:</run>
+                <run bold='true' fontcolor='#499894' fontname='Benton Sans Book' fontsize='14'>Æ </run>
+                <run bold='true' fontcolor='#e15759' fontname='Benton Sans Book' fontsize='14'><![CDATA[<[federated.11hi6lp0oufima1bu70e717da9l8].[usr:Calculation_0941901562236934:qk]>]]></run>
+              </formatted-text>
+            </customized-tooltip>
+          </pane>
+        </panes>
+        <rows>[federated.11hi6lp0oufima1bu70e717da9l8].[avg:success_index:qk]</rows>
+        <cols>[federated.11hi6lp0oufima1bu70e717da9l8].[mn:original_release_date:ok]</cols>
+      </table>
+      <simple-id uuid='{B804CE81-194F-456E-9CC4-41D2995D61B5}' />
+    </worksheet>
+    <worksheet name='Localization Impact'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#4e79a7' fontname='Tableau Book'>Localization Impact</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='strategy_games_kpi.csv+ (Multiple Connections)' name='federated.11hi6lp0oufima1bu70e717da9l8' />
+          </datasources>
+          <datasource-dependencies datasource='federated.11hi6lp0oufima1bu70e717da9l8'>
+            <column caption='Language Buckets' datatype='string' name='[Calculation_0757457872232448]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [language_count] &gt; 10 THEN &quot;10+&quot;&#10;ELSEIF [language_count] &gt; 5 THEN &quot;6–10&quot;&#10;ELSEIF [language_count] &gt; 1 THEN &quot;2–5&quot;&#10;ELSE &quot;1&quot;&#10;END' />
+            </column>
+            <column caption='Language Count' datatype='integer' name='[language_count]' role='measure' type='quantitative' />
+            <column-instance column='[Calculation_0757457872232448]' derivation='None' name='[none:Calculation_0757457872232448:nk]' pivot='key' type='nominal' />
+            <column-instance column='[ratings_per_month]' derivation='None' name='[none:ratings_per_month:ok]' pivot='key' type='ordinal' />
+            <column caption='Ratings Per Month' datatype='real' name='[ratings_per_month]' role='dimension' type='quantitative' />
+            <column caption='Success Index' datatype='real' name='[success_index]' role='measure' type='quantitative' />
+            <column caption='Success Tier (Performance Summary.Csv)' datatype='string' name='[success_tier (performance_summary.csv)]' role='dimension' type='nominal' />
+            <column caption='Success Tier' datatype='string' name='[success_tier]' role='dimension' type='nominal' />
+            <column-instance column='[success_index]' derivation='Sum' name='[sum:success_index:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.11hi6lp0oufima1bu70e717da9l8].[Action (Ratings Per Month)]'>
+            <groupfilter function='level-members' level='[none:ratings_per_month:ok]' user:ui-action-filter='[Action1_F424E067E7244142A17EF1CE73A8283D]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.11hi6lp0oufima1bu70e717da9l8].[Action (Success Tier (Performance Summary.Csv),Success Tier)]'>
+            <groupfilter function='crossjoin' user:ui-action-filter='[Action1_F424E067E7244142A17EF1CE73A8283D]' user:ui-enumeration='all' user:ui-marker='enumerate'>
+              <groupfilter function='level-members' level='[success_tier (performance_summary.csv)]' />
+              <groupfilter function='level-members' level='[success_tier]' />
+            </groupfilter>
+          </filter>
+          <manual-sort column='[federated.11hi6lp0oufima1bu70e717da9l8].[none:Calculation_0757457872232448:nk]' direction='ASC'>
+            <dictionary>
+              <bucket>&quot;1&quot;</bucket>
+              <bucket>&quot;2–5&quot;</bucket>
+              <bucket>&quot;6–10&quot;</bucket>
+              <bucket>&quot;10+&quot;</bucket>
+            </dictionary>
+          </manual-sort>
+          <slices>
+            <column>[federated.11hi6lp0oufima1bu70e717da9l8].[Action (Ratings Per Month)]</column>
+            <column>[federated.11hi6lp0oufima1bu70e717da9l8].[Action (Success Tier (Performance Summary.Csv),Success Tier)]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <format attr='title' class='0' field='[federated.11hi6lp0oufima1bu70e717da9l8].[sum:success_index:qk]' scope='rows' value='Overall Market Performance (Success Index)' />
+          </style-rule>
+          <style-rule element='mark'>
+            <encoding attr='color' field='[federated.11hi6lp0oufima1bu70e717da9l8].[sum:success_index:qk]' num-steps='4' palette='green_10_0' type='interpolated' />
+          </style-rule>
+          <style-rule element='refline'>
+            <format attr='fill-above' id='refline1' value='#00000000' />
+            <format attr='fill-below' id='refline1' value='#00000000' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Circle' />
+            <encodings>
+              <lod column='[federated.11hi6lp0oufima1bu70e717da9l8].[none:Calculation_0757457872232448:nk]' />
+            </encodings>
+            <reference-line axis-column='[federated.11hi6lp0oufima1bu70e717da9l8].[sum:success_index:qk]' boxplot-mark-exclusion='false' boxplot-whisker-type='standard' enable-instant-analytics='true' formula='average' id='refline0' label-type='automatic' probability='95' scope='per-cell' symmetric='false' value-column='[federated.11hi6lp0oufima1bu70e717da9l8].[sum:success_index:qk]' z-order='1' />
+            <reference-line axis-column='[federated.11hi6lp0oufima1bu70e717da9l8].[sum:success_index:qk]' enable-instant-analytics='true' formula='average' id='refline1' label-type='value' probability='95' scope='per-table' value-column='[federated.11hi6lp0oufima1bu70e717da9l8].[sum:success_index:qk]' z-order='2' />
+            <style>
+              <style-rule element='mark'>
+                <format attr='size' value='0.25' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.11hi6lp0oufima1bu70e717da9l8].[sum:success_index:qk]</rows>
+        <cols>[federated.11hi6lp0oufima1bu70e717da9l8].[none:Calculation_0757457872232448:nk]</cols>
+      </table>
+      <simple-id uuid='{25F2B7FE-0C5F-40F9-AE85-3354D89B0325}' />
+    </worksheet>
+    <worksheet name='Market Over Time'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#4e79a7' fontname='Tableau Book'>Market Over Time</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='strategy_games_kpi.csv+ (Multiple Connections)' name='federated.11hi6lp0oufima1bu70e717da9l8' />
+          </datasources>
+          <datasource-dependencies datasource='federated.11hi6lp0oufima1bu70e717da9l8'>
+            <column caption='Language Buckets' datatype='string' name='[Calculation_0757457872232448]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [language_count] &gt; 10 THEN &quot;10+&quot;&#10;ELSEIF [language_count] &gt; 5 THEN &quot;6–10&quot;&#10;ELSEIF [language_count] &gt; 1 THEN &quot;2–5&quot;&#10;ELSE &quot;1&quot;&#10;END' />
+            </column>
+            <column-instance column='[id]' derivation='CountD' name='[ctd:id:qk]' pivot='key' type='quantitative' />
+            <column caption='Id' datatype='integer' name='[id]' role='dimension' type='ordinal' />
+            <column caption='Language Count' datatype='integer' name='[language_count]' role='measure' type='quantitative' />
+            <column-instance column='[original_release_date]' derivation='Month' name='[mn:original_release_date:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[ratings_per_month]' derivation='None' name='[none:ratings_per_month:ok]' pivot='key' type='ordinal' />
+            <column caption='Original Release Date' datatype='date' name='[original_release_date]' role='dimension' type='ordinal' />
+            <column caption='Ratings Per Month' datatype='real' name='[ratings_per_month]' role='dimension' type='quantitative' />
+            <column caption='Success Tier (Performance Summary.Csv)' datatype='string' name='[success_tier (performance_summary.csv)]' role='dimension' type='nominal' />
+            <column caption='Success Tier' datatype='string' name='[success_tier]' role='dimension' type='nominal' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.11hi6lp0oufima1bu70e717da9l8].[Action (Language Buckets)]'>
+            <groupfilter function='level-members' level='[Calculation_0757457872232448]' user:ui-action-filter='[Action1_F424E067E7244142A17EF1CE73A8283D]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.11hi6lp0oufima1bu70e717da9l8].[Action (Ratings Per Month)]'>
+            <groupfilter function='level-members' level='[none:ratings_per_month:ok]' user:ui-action-filter='[Action1_F424E067E7244142A17EF1CE73A8283D]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.11hi6lp0oufima1bu70e717da9l8].[Action (Success Tier (Performance Summary.Csv),Success Tier)]'>
+            <groupfilter function='crossjoin' user:ui-action-filter='[Action1_F424E067E7244142A17EF1CE73A8283D]' user:ui-enumeration='all' user:ui-marker='enumerate'>
+              <groupfilter function='level-members' level='[success_tier (performance_summary.csv)]' />
+              <groupfilter function='level-members' level='[success_tier]' />
+            </groupfilter>
+          </filter>
+          <slices>
+            <column>[federated.11hi6lp0oufima1bu70e717da9l8].[Action (Ratings Per Month)]</column>
+            <column>[federated.11hi6lp0oufima1bu70e717da9l8].[Action (Success Tier (Performance Summary.Csv),Success Tier)]</column>
+            <column>[federated.11hi6lp0oufima1bu70e717da9l8].[Action (Language Buckets)]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Line' />
+            <customized-tooltip>
+              <formatted-text>
+                <run bold='true' fontcolor='#499894' fontsize='12'>Month: </run>
+                <run bold='true' fontcolor='#e15759' fontsize='14'><![CDATA[<[federated.11hi6lp0oufima1bu70e717da9l8].[mn:original_release_date:ok]>]]></run>
+                <run>Æ&#10;</run>
+                <run bold='true' fontcolor='#499894' fontsize='12'>Games Released:</run>
+                <run fontcolor='#757575'>Æ&#9;</run>
+                <run bold='true' fontcolor='#e15759' fontsize='14'><![CDATA[<[federated.11hi6lp0oufima1bu70e717da9l8].[ctd:id:qk]>]]></run>
+              </formatted-text>
+            </customized-tooltip>
+          </pane>
+        </panes>
+        <rows>[federated.11hi6lp0oufima1bu70e717da9l8].[ctd:id:qk]</rows>
+        <cols>[federated.11hi6lp0oufima1bu70e717da9l8].[mn:original_release_date:ok]</cols>
+      </table>
+      <simple-id uuid='{B3E6039A-FC7B-4744-86B2-AB7768B17AD7}' />
+    </worksheet>
+    <worksheet name='Pricing Impact'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#4e79a7' fontname='Tableau Book'>Pricing Impact</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='strategy_games_kpi.csv+ (Multiple Connections)' name='federated.11hi6lp0oufima1bu70e717da9l8' />
+          </datasources>
+          <datasource-dependencies datasource='federated.11hi6lp0oufima1bu70e717da9l8'>
+            <column caption='Is Free' datatype='integer' name='[is_free]' role='measure' type='quantitative' />
+            <column caption='Success Index' datatype='real' name='[success_index]' role='measure' type='quantitative' />
+            <column-instance column='[is_free]' derivation='Sum' name='[sum:is_free:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[success_index]' derivation='Sum' name='[sum:success_index:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='false' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <format attr='auto-subtitle' class='0' field='[federated.11hi6lp0oufima1bu70e717da9l8].[sum:is_free:qk]' scope='cols' value='false' />
+            <format attr='subtitle' class='0' field='[federated.11hi6lp0oufima1bu70e717da9l8].[sum:is_free:qk]' scope='cols' value='' />
+            <format attr='title' class='0' field='[federated.11hi6lp0oufima1bu70e717da9l8].[sum:is_free:qk]' scope='cols' value='0 → “Paid”                                                1 → “Free”' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+          </pane>
+        </panes>
+        <rows>[federated.11hi6lp0oufima1bu70e717da9l8].[sum:success_index:qk]</rows>
+        <cols>[federated.11hi6lp0oufima1bu70e717da9l8].[sum:is_free:qk]</cols>
+      </table>
+      <simple-id uuid='{B909FE7C-DB65-4227-BF6D-4E87EFEE745D}' />
+    </worksheet>
+    <worksheet name='Relationship View'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#4e79a7' fontname='Tableau Book'>Relationship View</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='strategy_games_kpi.csv+ (Multiple Connections)' name='federated.11hi6lp0oufima1bu70e717da9l8' />
+          </datasources>
+          <datasource-dependencies datasource='federated.11hi6lp0oufima1bu70e717da9l8'>
+            <column caption='Language Buckets' datatype='string' name='[Calculation_0757457872232448]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [language_count] &gt; 10 THEN &quot;10+&quot;&#10;ELSEIF [language_count] &gt; 5 THEN &quot;6–10&quot;&#10;ELSEIF [language_count] &gt; 1 THEN &quot;2–5&quot;&#10;ELSE &quot;1&quot;&#10;END' />
+            </column>
+            <column-instance column='[has_iap]' derivation='Attribute' name='[attr:has_iap:qk]' pivot='key' type='quantitative' />
+            <column caption='Has Iap' datatype='integer' name='[has_iap]' role='measure' type='quantitative' />
+            <column caption='Language Count' datatype='integer' name='[language_count]' role='measure' type='quantitative' />
+            <column-instance column='[ratings_per_month]' derivation='None' name='[none:ratings_per_month:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[ratings_per_month]' derivation='None' name='[none:ratings_per_month:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[success_tier]' derivation='None' name='[none:success_tier:nk]' pivot='key' type='nominal' />
+            <column caption='Ratings Per Month' datatype='real' name='[ratings_per_month]' role='dimension' type='quantitative' />
+            <column caption='Success Index' datatype='real' name='[success_index]' role='measure' type='quantitative' />
+            <column caption='Success Tier (Performance Summary.Csv)' datatype='string' name='[success_tier (performance_summary.csv)]' role='dimension' type='nominal' />
+            <column caption='Success Tier' datatype='string' name='[success_tier]' role='dimension' type='nominal' />
+            <column-instance column='[success_index]' derivation='Sum' name='[sum:success_index:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[user_rating_count]' derivation='Sum' name='[sum:user_rating_count:qk]' pivot='key' type='quantitative' />
+            <column caption='User Rating Count' datatype='integer' name='[user_rating_count]' role='measure' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.11hi6lp0oufima1bu70e717da9l8].[Action (Language Buckets)]'>
+            <groupfilter function='level-members' level='[Calculation_0757457872232448]' user:ui-action-filter='[Action1_F424E067E7244142A17EF1CE73A8283D]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.11hi6lp0oufima1bu70e717da9l8].[Action (Ratings Per Month)]'>
+            <groupfilter function='level-members' level='[none:ratings_per_month:ok]' user:ui-action-filter='[Action1_F424E067E7244142A17EF1CE73A8283D]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.11hi6lp0oufima1bu70e717da9l8].[Action (Success Tier (Performance Summary.Csv),Success Tier)]'>
+            <groupfilter function='crossjoin' user:ui-action-filter='[Action1_F424E067E7244142A17EF1CE73A8283D]' user:ui-enumeration='all' user:ui-marker='enumerate'>
+              <groupfilter function='level-members' level='[success_tier (performance_summary.csv)]' />
+              <groupfilter function='level-members' level='[success_tier]' />
+            </groupfilter>
+          </filter>
+          <slices>
+            <column>[federated.11hi6lp0oufima1bu70e717da9l8].[Action (Ratings Per Month)]</column>
+            <column>[federated.11hi6lp0oufima1bu70e717da9l8].[Action (Success Tier (Performance Summary.Csv),Success Tier)]</column>
+            <column>[federated.11hi6lp0oufima1bu70e717da9l8].[Action (Language Buckets)]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <format attr='title' class='0' field='[federated.11hi6lp0oufima1bu70e717da9l8].[none:ratings_per_month:qk]' scope='cols' value='Engagement Velocity (Ratings per Month)' />
+            <format attr='title' class='0' field='[federated.11hi6lp0oufima1bu70e717da9l8].[sum:success_index:qk]' scope='rows' value='Overall Market Performance (Success Index)' />
+          </style-rule>
+          <style-rule element='mark'>
+            <encoding attr='color' field='[federated.11hi6lp0oufima1bu70e717da9l8].[attr:has_iap:qk]' palette='green_10_0' reverse='true' type='interpolated' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane id='2' selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Shape' />
+            <encodings>
+              <color column='[federated.11hi6lp0oufima1bu70e717da9l8].[attr:has_iap:qk]' />
+              <shape column='[federated.11hi6lp0oufima1bu70e717da9l8].[none:success_tier:nk]' />
+              <size column='[federated.11hi6lp0oufima1bu70e717da9l8].[sum:user_rating_count:qk]' />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.11hi6lp0oufima1bu70e717da9l8].[sum:success_index:qk]</rows>
+        <cols>[federated.11hi6lp0oufima1bu70e717da9l8].[none:ratings_per_month:qk]</cols>
+      </table>
+      <simple-id uuid='{B4042D97-C5C8-4BED-8F73-1E03C568D3A4}' />
+    </worksheet>
+    <worksheet name='Strategy Map'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#4e79a7' fontname='Tableau Book'>Strategy Map</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='strategy_games_kpi.csv+ (Multiple Connections)' name='federated.11hi6lp0oufima1bu70e717da9l8' />
+          </datasources>
+          <datasource-dependencies datasource='federated.11hi6lp0oufima1bu70e717da9l8'>
+            <column-instance column='[avg_user_rating]' derivation='Avg' name='[avg:avg_user_rating:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[success_index]' derivation='Avg' name='[avg:success_index:qk]' pivot='key' type='quantitative' />
+            <column caption='Avg User Rating' datatype='real' name='[avg_user_rating]' role='measure' type='quantitative' />
+            <column caption='Success Index' datatype='real' name='[success_index]' role='measure' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='false' />
+        </view>
+        <style>
+          <style-rule element='refline'>
+            <format attr='fill-above' id='refline0' value='#00000000' />
+            <format attr='fill-below' id='refline0' value='#00000000' />
+            <format attr='fill-above' id='refline1' value='#00000000' />
+            <format attr='fill-below' id='refline1' value='#00000000' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane id='2' selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Circle' />
+          </pane>
+        </panes>
+        <rows>[federated.11hi6lp0oufima1bu70e717da9l8].[avg:success_index:qk]</rows>
+        <cols>[federated.11hi6lp0oufima1bu70e717da9l8].[avg:avg_user_rating:qk]</cols>
+      </table>
+      <simple-id uuid='{0E000CAE-0140-4A68-9B1A-439395DFCB54}' />
+    </worksheet>
+    <worksheet name='Success Distribution by Tier'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run bold='true' fontcolor='#4e79a7' fontname='Tableau Book'>Success Distribution by Tier</run>
+            <run>Æ&#10;</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='strategy_games_kpi.csv+ (Multiple Connections)' name='federated.11hi6lp0oufima1bu70e717da9l8' />
+          </datasources>
+          <datasource-dependencies datasource='federated.11hi6lp0oufima1bu70e717da9l8'>
+            <column caption='Language Buckets' datatype='string' name='[Calculation_0757457872232448]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [language_count] &gt; 10 THEN &quot;10+&quot;&#10;ELSEIF [language_count] &gt; 5 THEN &quot;6–10&quot;&#10;ELSEIF [language_count] &gt; 1 THEN &quot;2–5&quot;&#10;ELSE &quot;1&quot;&#10;END' />
+            </column>
+            <column caption='Games' datatype='integer' name='[games]' role='measure' type='quantitative' />
+            <column caption='Language Count' datatype='integer' name='[language_count]' role='measure' type='quantitative' />
+            <column-instance column='[ratings_per_month]' derivation='None' name='[none:ratings_per_month:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[success_tier (performance_summary.csv)]' derivation='None' name='[none:success_tier (performance_summary.csv):nk]' pivot='key' type='nominal' />
+            <column-instance column='[success_tier]' derivation='None' name='[none:success_tier:nk]' pivot='key' type='nominal' />
+            <column-instance column='[games]' derivation='Sum' name='[pcto:sum:games:qk]' pivot='key' type='quantitative'>
+              <table-calc ordering-type='Rows' type='PctTotal' />
+            </column-instance>
+            <column caption='Ratings Per Month' datatype='real' name='[ratings_per_month]' role='dimension' type='quantitative' />
+            <column caption='Success Tier (Performance Summary.Csv)' datatype='string' name='[success_tier (performance_summary.csv)]' role='dimension' type='nominal' />
+            <column caption='Success Tier' datatype='string' name='[success_tier]' role='dimension' type='nominal' />
+            <column-instance column='[games]' derivation='Sum' name='[sum:games:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.11hi6lp0oufima1bu70e717da9l8].[Action (Language Buckets)]'>
+            <groupfilter function='level-members' level='[Calculation_0757457872232448]' user:ui-action-filter='[Action1_F424E067E7244142A17EF1CE73A8283D]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.11hi6lp0oufima1bu70e717da9l8].[Action (Ratings Per Month)]'>
+            <groupfilter function='level-members' level='[none:ratings_per_month:ok]' user:ui-action-filter='[Action1_F424E067E7244142A17EF1CE73A8283D]' user:ui-enumeration='all' user:ui-marker='enumerate' />
+          </filter>
+          <shelf-sorts>
+            <shelf-sort-v2 dimension-to-sort='[federated.11hi6lp0oufima1bu70e717da9l8].[none:success_tier (performance_summary.csv):nk]' direction='DESC' is-on-innermost-dimension='true' measure-to-sort-by='[federated.11hi6lp0oufima1bu70e717da9l8].[sum:games:qk]' shelf='columns' />
+          </shelf-sorts>
+          <slices>
+            <column>[federated.11hi6lp0oufima1bu70e717da9l8].[Action (Ratings Per Month)]</column>
+            <column>[federated.11hi6lp0oufima1bu70e717da9l8].[Action (Language Buckets)]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <format attr='title' class='0' field='[federated.11hi6lp0oufima1bu70e717da9l8].[pcto:sum:games:qk]' scope='rows' value='Share of Market (%)' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <color column='[federated.11hi6lp0oufima1bu70e717da9l8].[none:success_tier:nk]' />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.11hi6lp0oufima1bu70e717da9l8].[pcto:sum:games:qk]</rows>
+        <cols>[federated.11hi6lp0oufima1bu70e717da9l8].[none:success_tier (performance_summary.csv):nk]</cols>
+      </table>
+      <simple-id uuid='{35132EA1-2718-4B3F-8D06-E7EE2FD6923B}' />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard enable-sort-zone-taborder='true' name='Strategy Games Market: Success &amp; Growth'>
+      <style />
+      <size maxheight='800' maxwidth='1200' minheight='800' minwidth='1200' sizing-mode='fixed' />
+      <zones>
+        <zone h='100000' id='4' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='98000' id='28' param='horz' type-v2='layout-flow' w='98666' x='667' y='1000'>
+            <zone h='98000' id='18' type-v2='layout-basic' w='98666' x='667' y='1000'>
+              <zone h='32875' id='8' name='Strategy Map' w='35625' x='28081' y='33249'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='32875' id='11' name='Success Distribution by Tier' w='27414' x='667' y='33249'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                  <format attr='padding' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='32249' id='15' name='Localization Impact' w='30668' x='68665' y='1000'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                  <format attr='padding' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='32249' id='16' name='Pricing Impact' w='25165' x='43500' y='1000'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                  <format attr='padding' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='32249' id='13' name='IAP Impact' w='42833' x='667' y='1000'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                  <format attr='padding' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='32876' id='17' name='Developer Leaderboard' w='27416' x='667' y='66124'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                  <format attr='padding' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='32876' id='23' name='Genre Performance' w='35584' x='28083' y='66124'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                  <format attr='padding' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='32876' id='25' name='Market Over Time' w='35666' x='63667' y='66124'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                  <format attr='padding' value='4' />
+                </zone-style>
+              </zone>
+              <zone h='32875' id='26' name='Relationship View' w='35627' x='63706' y='33249'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                  <format attr='padding' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+          </zone>
+          <zone-style>
+            <format attr='border-color' value='#000000' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='8' />
+          </zone-style>
+        </zone>
+      </zones>
+      <devicelayouts>
+        <devicelayout auto-generated='true' name='Phone'>
+          <size maxheight='2550' minheight='2550' sizing-mode='vscroll' />
+          <zones>
+            <zone h='100000' id='34' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='84000' id='33' param='vert' type-v2='layout-flow' w='84000' x='8000' y='8000'>
+                <zone fixed-size='242' h='32249' id='13' is-fixed='true' name='IAP Impact' w='23500' x='20000' y='1000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='242' h='32249' id='16' is-fixed='true' name='Pricing Impact' w='25165' x='43500' y='1000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='242' h='32249' id='15' is-fixed='true' name='Localization Impact' w='30668' x='68665' y='1000'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='247' h='32875' id='11' is-fixed='true' name='Success Distribution by Tier' w='27414' x='667' y='33249'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='255' h='32875' id='8' is-fixed='true' name='Strategy Map' w='35625' x='28081' y='33249'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='247' h='32875' id='26' is-fixed='true' name='Relationship View' w='35627' x='63706' y='33249'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='247' h='32876' id='17' is-fixed='true' name='Developer Leaderboard' w='27416' x='667' y='66124'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='247' h='32876' id='23' is-fixed='true' name='Genre Performance' w='35584' x='28083' y='66124'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='247' h='32876' id='25' is-fixed='true' name='Market Over Time' w='35666' x='63667' y='66124'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+              </zone-style>
+            </zone>
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <simple-id uuid='{AE087A8A-A778-4662-9DAF-631BB6B3ECD9}' />
+    </dashboard>
+  </dashboards>
+  <windows source-height='30'>
+    <window class='worksheet' name='Executive KPIs'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{0C66C4E7-9DBC-421A-8D07-F4BE87D4C196}' />
+    </window>
+    <window class='worksheet' name='KPI – Success Index'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{321C0E20-EBC0-4903-8926-396923156ADE}' />
+    </window>
+    <window class='worksheet' name='Success Distribution by Tier'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card pane-specification-id='0' param='[federated.11hi6lp0oufima1bu70e717da9l8].[none:success_tier:nk]' type='color' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{467DE41B-2E85-48DA-A9CB-6E9E92411B5C}' />
+    </window>
+    <window class='worksheet' name='IAP Impact'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{CEE922E9-531D-491A-8D40-92FA933ED2C9}' />
+    </window>
+    <window class='worksheet' name='Pricing Impact'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{3397E19C-D4AB-4981-8D46-B65B92A39020}' />
+    </window>
+    <window class='worksheet' name='Localization Impact'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{1EA5A26D-D14A-402E-8281-16A7D8C26F11}' />
+    </window>
+    <window class='worksheet' name='Developer Leaderboard'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card pane-specification-id='1' param='[federated.11hi6lp0oufima1bu70e717da9l8].[sum:games_published:qk]' type='size' />
+            <card pane-specification-id='1' param='[federated.11hi6lp0oufima1bu70e717da9l8].[sum:total_ratings:qk]' type='color' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{C66045E3-2C0E-464E-90CD-DF160DAEC749}' />
+    </window>
+    <window class='worksheet' name='Genre Performance'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card pane-specification-id='0' param='[federated.11hi6lp0oufima1bu70e717da9l8].[sum:avg_success_index (genre_summary.csv):qk]' type='color' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{8FD70EF3-E2AA-4E72-B1EF-5D63B34E787D}' />
+    </window>
+    <window class='worksheet' name='Market Over Time'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{78D8801C-40CB-4429-9D03-8748AA774EDF}' />
+    </window>
+    <window class='worksheet' name='Relationship View'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card pane-specification-id='2' param='[federated.11hi6lp0oufima1bu70e717da9l8].[attr:has_iap:qk]' type='color' />
+            <card pane-specification-id='2' param='[federated.11hi6lp0oufima1bu70e717da9l8].[sum:user_rating_count:qk]' type='size' />
+            <card pane-specification-id='2' param='[federated.11hi6lp0oufima1bu70e717da9l8].[none:success_tier:nk]' type='shape' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{64CCD880-5729-4CD2-96CB-D6BB925CF35C}' />
+    </window>
+    <window class='worksheet' maximized='true' name='Strategy Map'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{5B13007A-1CFA-4735-AA7F-AB310A2985A7}' />
+    </window>
+    <window class='dashboard' name='Strategy Games Market: Success &amp; Growth'>
+      <viewpoints>
+        <viewpoint name='Developer Leaderboard' />
+        <viewpoint name='Genre Performance' />
+        <viewpoint name='IAP Impact'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Localization Impact'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Market Over Time'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Pricing Impact'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Relationship View'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Strategy Map'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Success Distribution by Tier'>
+          <zoom type='entire-view' />
+        </viewpoint>
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{9BAFE012-50C4-4AB6-A414-F339E6209E11}' />
+    </window>
+  </windows>
+</workbook>
